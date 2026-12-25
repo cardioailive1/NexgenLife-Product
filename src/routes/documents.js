@@ -18,12 +18,15 @@ router.post('/generate',
     body('jurisdiction').notEmpty().isLength({ max: 100 }),
     body('product').optional().isLength({ max: 200 }),
     body('indication').optional().isLength({ max: 200 }),
+    body('context').optional().isString().isLength({ max: 4000 }),
+    body('repository').optional().isString().isLength({ max: 140 })
+      .matches(/^[A-Za-z0-9-]+\/(?!\.{1,2}$)[A-Za-z0-9_.-]+$/).withMessage('Invalid repository name'),
   ],
   validate,
   async (req, res, next) => {
     try {
       const doc = await documentService.generate(req.user.id, req.body);
-      await auditLog({ action: 'DOCUMENT_GENERATED', userId: req.user.id, req, resourceId: doc.id, metadata: { documentType: req.body.documentType, jurisdiction: req.body.jurisdiction } });
+      await auditLog({ action: 'DOCUMENT_GENERATED', userId: req.user.id, req, resourceId: doc.id, metadata: { documentType: req.body.documentType, jurisdiction: req.body.jurisdiction, repository: req.body.repository } });
       res.status(201).json({ success: true, document: doc });
     } catch (err) { next(err); }
   }

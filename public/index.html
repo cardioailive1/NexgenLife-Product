@@ -603,6 +603,8 @@ html,body{overflow-x:hidden}
   .hero{padding-left:16px;padding-right:16px}.hero-stats{flex-wrap:wrap}.hero-stats>*{flex:1 1 50%}.auth-user-bar{left:12px;right:12px;justify-content:space-between}}
 @media(max-width:480px){.nx-title{display:none}.nx-plan{flex:1}}
 @media(max-width:860px){.auth-wall,.auth-wall[style]{flex-direction:column}.nx-auth{width:100%;flex:none;height:auto;padding:16px}}
+#ghLinked .nx-field,#ghConnect .nx-field{margin-bottom:8px}
+.nx-note{font-size:12px;line-height:1.55;color:var(--muted);margin:0 0 8px}.nx-note a{color:var(--accent);text-decoration:underline}.nx-note:empty{display:none}
 @media (prefers-reduced-motion:reduce){*{transition-duration:.01ms!important;animation-duration:.01ms!important}}
 </style>
 
@@ -1305,8 +1307,14 @@ html,body{overflow-x:hidden}
       <div class="nx-config" style="overflow-y:auto">
         <div class="nx-step"><i>1</i>Describe your document</div>
         <label class="nx-field"><span>Document type</span><select id="ldpDocType" onchange="ldpUpdatePrompt()">
+          <optgroup label="From your repository">
+            <option value="srs">Software Requirements Specification (IEC 62304)</option>
+            <option value="sds">Software Design Specification (IEC 62304)</option>
+            <option value="sbom">Cybersecurity Report and SBOM (FDA)</option>
+            <option value="gap">Submission Readiness Gap Analysis</option>
+          </optgroup>
           <optgroup label="🩺 Medical Device">
-            <option value="510k">510(k) Pre-market Notification</option>
+            <option value="510k" selected>510(k) Pre-market Notification</option>
             <option value="dhf">Design History File (DHF)</option>
             <option value="risk">Risk Management File (ISO 14971)</option>
             <option value="cer">Clinical Evaluation Report</option>
@@ -1403,7 +1411,19 @@ html,body{overflow-x:hidden}
           </optgroup>
         </select></label>
         <label class="nx-field"><span>Additional context</span><textarea id="ldpContext" oninput="ldpUpdatePrompt()" rows="3" placeholder="Device class, study data, target population…"></textarea></label>
-        <div class="nx-step"><i>2</i>Add supporting files <em>optional</em></div>
+        <div class="nx-step"><i>2</i>Product repository <em>optional</em></div>
+        <div id="ghConnect">
+          <label class="nx-field"><span>GitHub fine-grained token</span><input type="password" id="ghToken" autocomplete="off" placeholder="github_pat_…"></label>
+          <p class="nx-note"><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Create a token</a> for your product repository only, with Contents set to Read-only.</p>
+          <button type="button" class="nx-tool" onclick="ghDoConnect()">Connect GitHub</button>
+        </div>
+        <div id="ghLinked" style="display:none">
+          <label class="nx-field"><span>Repository <em id="ghLogin"></em></span><select id="ghRepo"></select></label>
+          <p class="nx-note">Selected files are sent to the AI service to write the draft. Recognised passwords and keys are removed first.</p>
+          <button type="button" class="nx-tool" onclick="ghDisconnect()">Disconnect</button>
+        </div>
+        <p class="nx-note" id="ghMsg" role="status"></p>
+        <div class="nx-step"><i>3</i>Add supporting files <em>optional</em></div>
         <div id="ldpDropZone" class="nx-drop" onclick="document.getElementById('ldpFileInput').click()" ondragover="ldpDragOver(event)" ondragleave="ldpDragLeave(event)" ondrop="ldpDrop(event)">
           <svg class="nx-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4 M7 9l5-5 5 5 M4 16v4h16v-4"/></svg><b>Drop files or click to upload</b><small>PDF · DOCX · TXT · CSV · XLSX · PPTX · PNG · JPG</small></div>
         <input type="file" id="ldpFileInput" multiple accept=".pdf,.doc,.docx,.txt,.csv,.xlsx,.xls,.pptx,.ppt,.png,.jpg,.jpeg,.gif,.bmp" style="display:none" onchange="ldpFilesSelected(this.files)">
@@ -1910,7 +1930,9 @@ async function ldpGenerate() {
       documentType: docName.slice(0, 100),
       jurisdiction: jurisdiction,
       product:      product.slice(0, 200),
-      indication:   indication.slice(0, 200)
+      indication:   indication.slice(0, 200),
+      context:      context.slice(0, 4000),
+      repository:   (document.getElementById('ghRepo')||{}).value || undefined
     });
 
     clearInterval(tmIv);
@@ -1955,6 +1977,13 @@ async function ldpGenerate() {
     }
 
     _ldpContent = data.document.content || '';
+    var src = data.document.source;
+    if (src && metaEl) {
+      var item = document.createElement('div'); item.className = 'ldp-meta-item';
+      var l = document.createElement('div'); l.className = 'ldp-meta-lbl'; l.textContent = 'Repository';
+      var v = document.createElement('div'); v.className = 'ldp-meta-val'; v.textContent = src.repository + ' @ ' + src.commit + ' · ' + src.files + ' files';
+      item.append(l, v); metaEl.appendChild(item);
+    }
 
     // Animate the content appearing progressively
     var words = _ldpContent.split(' ');
@@ -1999,6 +2028,47 @@ async function ldpGenerate() {
     if (genBtn) genBtn.disabled = false;
     if (btnTxt) btnTxt.textContent = '⚡ Generate Document';
   }
+}
+
+// ── GitHub repository connection ─────────────────────────────────
+function ghShow(connected, login) {
+  document.getElementById('ghConnect').style.display = connected ? 'none' : 'block';
+  document.getElementById('ghLinked').style.display = connected ? 'block' : 'none';
+  document.getElementById('ghLogin').textContent = connected && login ? '· ' + login : '';
+  if (!connected) document.getElementById('ghRepo').replaceChildren();
+}
+function ghMsg(text) { document.getElementById('ghMsg').textContent = text || ''; }
+async function ghCall(path, method, body) {
+  var resp = await _nglApiFetch('/api/github' + path, method, body);
+  var data = await resp.json();
+  if (!resp.ok || !data.success) throw new Error(data.error || 'GitHub request failed.');
+  return data;
+}
+async function ghLoadRepos() {
+  var data = await ghCall('/repos');
+  var sel = document.getElementById('ghRepo');
+  sel.replaceChildren(new Option('Don\u2019t use a repository', ''));
+  data.repos.forEach(function(r){ sel.add(new Option(r.fullName + (r.private ? ' (private)' : ''), r.fullName)); });
+}
+async function ghRefresh() {
+  ghShow(false); ghMsg(''); document.getElementById('ghToken').value = '';
+  try {
+    var s = await ghCall('/status');
+    if (s.connected) { ghShow(true, s.login); await ghLoadRepos(); }
+  } catch (e) { ghMsg(e.message); }
+}
+async function ghDoConnect() {
+  var input = document.getElementById('ghToken');
+  ghMsg('Connecting\u2026');
+  try {
+    var s = await ghCall('/connect', 'POST', { token: input.value.trim() });
+    input.value = '';
+    ghShow(true, s.login); await ghLoadRepos(); ghMsg('Connected. Choose your product repository.');
+  } catch (e) { ghMsg(e.message); }
+}
+async function ghDisconnect() {
+  try { await ghCall('/connect', 'DELETE'); ghShow(false); ghMsg('Disconnected. You can also delete the token on GitHub.'); }
+  catch (e) { ghMsg(e.message); }
 }
 
 // Markdown renderer for doc output
@@ -2880,6 +2950,7 @@ async function onNglSignedIn(user) {
   if (nameEl) nameEl.textContent  = name + (plan ? ' · ' + plan.charAt(0).toUpperCase() + plan.slice(1).toLowerCase() : '');
 
   if (paid && plan) {
+    ghRefresh();
     hidepaywall();
     toast('Welcome back, ' + name + ' ✓', 'ok');
   } else if (NGL_FREE_LIMIT === 0) {
