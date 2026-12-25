@@ -118,6 +118,7 @@ async function start() {
   try {
     await prisma.$connect();
     logger.info('✅ Database connected');
+    await require('./services/adminBootstrap').ensureAdmin().catch(e => logger.error('Admin bootstrap failed: ' + e.message));
     app.listen(PORT, () => {
       logger.info(`🚀 NexGenLife server running on port ${PORT} [${process.env.NODE_ENV}]`);
     });
