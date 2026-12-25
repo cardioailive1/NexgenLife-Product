@@ -3,6 +3,7 @@ const Anthropic = require('@anthropic-ai/sdk');
 const { prisma } = require('../config/database');
 const { AppError } = require('../utils/AppError');
 const { logger } = require('../config/logger');
+const pro = require('./nexgenProService');
 
 const client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
 
@@ -37,19 +38,31 @@ async function generate(userId, { documentType, jurisdiction, product, indicatio
   });
 
   try {
-    const message = await client.messages.create({
-      model: 'claude-sonnet-4-6',
-      max_tokens: 4096,
-      messages: [{ role: 'user', content: prompt }],
-    });
-
-    const content = message.content[0]?.text || '';
+    // Primary engine: NexGen Pro API. Falls back to Anthropic if Pro is unset/unavailable.
+    let content = '', outTokens, modelUsed;
+    if (pro.isConfigured()) {
+      try {
+        const r = await pro.complete({ prompt });
+        content = r.content; outTokens = r.outputTokens; modelUsed = r.model;
+      } catch (e) {
+        logger.warn(`NexGen Pro unavailable (${e.code || 'error'}), falling back to Anthropic`);
+      }
+    }
+    if (!content) {
+      const message = await client.messages.create({
+        model: 'claude-sonnet-4-6',
+        max_tokens: 4096,
+        messages: [{ role: 'user', content: prompt }],
+      });
+      content = message.content[0]?.text || '';
+      outTokens = message.usage?.output_tokens; modelUsed = 'claude-sonnet-4-6';
+    }
     const generationMs = Date.now() - startMs;
 
     await prisma.$transaction([
       prisma.document.update({
         where: { id: doc.id },
-        data: { content, status: 'COMPLETED', tokenCount: message.usage?.output_tokens, generationMs, modelUsed: 'claude-sonnet-4-6' },
+        data: { content, status: 'COMPLETED', tokenCount: outTokens, generationMs, modelUsed },
       }),
       prisma.subscription.update({ where: { userId }, data: { docsUsedThisMonth: { increment: 1 } } }),
     ]);

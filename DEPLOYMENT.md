@@ -180,3 +180,18 @@ ADMIN_EMAIL=admin@corverxis.com ADMIN_PASSWORD=YourSecurePass node prisma/seed.j
 📧 support@corverxis.com
 🌐 https://nesgenlife.studio
 🏢 https://corverxis.com
+
+## NexGen Pro API (primary generation engine)
+
+Documents are generated through the NexGen Pro API (Nexgen_Lab Console gateway,
+`POST {NEXGEN_API_URL}/v1/console/chat/completions`). Set in the Render dashboard:
+
+| Variable | Notes |
+|----------|-------|
+| `NEXGEN_API_KEY` | Console key (`nxr_sk_…`). Secret — never commit. |
+| `NEXGEN_API_URL` | Base address of the Console host only (no `/v1` path). |
+| `NEXGEN_MODEL` | Optional, default `nexgen-pro-v1`. |
+
+If Pro is not configured or unavailable, generation falls back to Anthropic
+(`ANTHROPIC_API_KEY`). Upstream credit/billing details are never shown to users;
+`/health` reports `nexgenPro: configured | not_configured`.
