@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
 <title>NexGenLife — Life Sciences Platform | Corverxis Technologies</title>
 <meta name="description" content="AI-powered life sciences platform for medical devices, FDA submissions, drug development, clinical trials, and quality management."/>
-<script>try{var _t=localStorage.getItem('ngl_theme');if(!_t&&window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches)_t='light';if(_t==='light')document.documentElement.setAttribute('data-theme','light');}catch(e){}</script>
+<script>try{if(localStorage.getItem('ngl_theme')!=='dark')document.documentElement.setAttribute('data-theme','light');}catch(e){document.documentElement.setAttribute('data-theme','light');}</script>
 <meta name="theme-color" content="#070B14">
-<link rel="icon" href="assets/corverxis-logo.jpg">
+<link rel="icon" href="assets/corverxis-mark.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -426,117 +426,183 @@ footer a:hover{color:var(--text)}
 .auth-signout{background:none;border:1px solid rgba(0,200,255,.2);color:#8BAFC8;font-family:monospace;font-size:9px;padding:3px 8px;border-radius:4px;cursor:pointer}
 .auth-signout:hover{border-color:#00C8FF;color:#00C8FF}
 
-/* ── AUTH HIGHLIGHTS ─────────────────────────────────── */
-@media(min-width:700px){
-  #authHighlights{display:flex !important;flex-direction:column}
-}
-@media(max-width:699px){
-  #authHighlights{display:none !important}
-  .auth-wall > div{flex-direction:column;align-items:center}
-  .auth-box{max-width:100% !important}
-}
-@keyframes spin{to{transform:rotate(360deg)}}
 </style>
 <!-- Supabase SDK removed — auth now handled by Express backend -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 </head>
 <body>
 <style id="ngl-design-system">
-/* ═══ NEXGENLIFE — PREMIUM DESIGN SYSTEM (dark + light)═══ */
+/* ═══ NEXGENLIFE — Corverxis brand system: navy #021830 · cyan #02D3FC · white ═══ */
 :root{
+  --navy:#021830;--navy-2:#022741;--cyan-brand:#02D3FC;--steel:#17476F;
+  --grad:linear-gradient(135deg,#02D3FC 0%,#38E1FF 100%);--on-grad:#021830;
   --ease:cubic-bezier(.2,.7,.2,1);
-  --grad:linear-gradient(135deg,#22D3EE 0%,#38BDF8 45%,#818CF8 100%);
-  --bg:#070B14;--surface:#0E1424;--panel:#141C31;--lift:#1B2540;
-  --b:rgba(148,163,184,.12);--b2:rgba(148,163,184,.22);
-  --text:#F1F5FB;--dim:#9AA9BF;--muted:#7B8CA5;
-  --accent:#22D3EE;--accent-dim:rgba(34,211,238,.12);--accent-glow:rgba(34,211,238,.2);
-  --cyan:#22D3EE;--cyan2:rgba(34,211,238,.12);--cyanglow:rgba(34,211,238,.2);--sky:#38BDF8;--sky2:rgba(56,189,248,.12);
-  --emerald:#4ADE9C;--em2:rgba(74,222,156,.1);--violet:#B4A0FF;--vio2:rgba(180,160,255,.1);
-  --gold:#FFC95C;--gold2:rgba(255,201,92,.1);--coral:#FF8E8E;--coral2:rgba(255,142,142,.1);
-  --nav-bg:rgba(7,11,20,.72);--ov:rgba(3,6,12,.72);--hov:rgba(255,255,255,.05);
-  --shadow:0 1px 0 rgba(255,255,255,.04) inset,0 14px 36px -14px rgba(0,0,0,.65);
-  --glow:0 0 0 1px rgba(34,211,238,.25),0 8px 30px -6px rgba(34,211,238,.35);
-  --mesh:radial-gradient(900px 520px at 85% -10%,rgba(99,102,241,.16),transparent 60%),radial-gradient(700px 440px at -5% 0%,rgba(34,211,238,.12),transparent 60%);
-  --on-accent:#fff;color-scheme:dark;
+  /* dark: the logo's own navy, lifted for surfaces */
+  --bg:#021830;--surface:#06264A;--panel:#0A2F57;--lift:#0E3A69;--field:#042040;
+  --b:rgba(2,211,252,.16);--b2:rgba(2,211,252,.28);
+  --text:#FFFFFF;--dim:#B8D4EA;--muted:#85ABCB;
+  --accent:#02D3FC;--link:#4FE0FF;--accent-dim:rgba(2,211,252,.13);--accent-glow:rgba(2,211,252,.25);
+  --cyan:#02D3FC;--cyan2:rgba(2,211,252,.13);--cyanglow:rgba(2,211,252,.25);--sky:#02D3FC;--sky2:rgba(2,211,252,.13);
+  --emerald:#3CE6B0;--em2:rgba(60,230,176,.12);--violet:#B9A6FF;--vio2:rgba(185,166,255,.12);--gold:#FFD166;--gold2:rgba(255,209,102,.12);--coral:#FF8B8B;--coral2:rgba(255,139,139,.12);
+  --shadow:0 18px 44px -24px rgba(0,8,20,.75);--glow:0 10px 30px -10px rgba(2,211,252,.55);
+  color-scheme:dark;
 }
 [data-theme="light"]{
-  --bg:#F4F7FC;--surface:#FFFFFF;--panel:#F1F5FB;--lift:#E9EFF8;
-  --b:#E3E9F3;--b2:#CFD8E7;
-  --text:#0B1324;--dim:#51617B;--muted:#6B7B94;
-  --accent:#0EA5E9;--accent-dim:rgba(14,165,233,.1);--accent-glow:rgba(14,165,233,.2);
-  --cyan:#0284C7;--cyan2:rgba(14,165,233,.1);--cyanglow:rgba(14,165,233,.2);--sky:#0284C7;--sky2:rgba(14,165,233,.1);
-  --emerald:#0B7A55;--em2:rgba(11,122,85,.09);--violet:#5B3FC4;--vio2:rgba(91,63,196,.09);
-  --gold:#8A5A00;--gold2:rgba(138,90,0,.1);--coral:#B42318;--coral2:rgba(180,35,24,.08);
-  --nav-bg:rgba(255,255,255,.78);--ov:rgba(15,25,45,.45);--hov:rgba(15,30,60,.05);
-  --shadow:0 1px 2px rgba(15,30,60,.05),0 14px 34px -16px rgba(15,30,60,.18);
-  --glow:0 0 0 1px rgba(14,165,233,.3),0 10px 28px -8px rgba(14,165,233,.35);
-  --mesh:radial-gradient(900px 520px at 85% -10%,rgba(99,102,241,.1),transparent 60%),radial-gradient(700px 440px at -5% 0%,rgba(14,165,233,.1),transparent 60%);
+  --bg:#F4FAFE;--surface:#FFFFFF;--panel:#F0F8FD;--lift:#E3F2FB;--field:#FFFFFF;
+  --b:#D8EAF5;--b2:#BCDCEF;
+  --text:#021830;--dim:#2F5474;--muted:#5A7A96;
+  --accent:#0089B8;--link:#00769F;--accent-dim:rgba(2,211,252,.14);--accent-glow:rgba(2,211,252,.3);
+  --cyan:#0089B8;--sky:#0089B8;--emerald:#08795A;--violet:#5B3FC4;--gold:#8A5A00;--coral:#B42318;
+  --shadow:0 1px 2px rgba(2,24,48,.05),0 18px 40px -24px rgba(2,24,48,.25);
   color-scheme:light;
 }
 html,body{background:var(--bg);color:var(--text)}
-body{background-image:var(--mesh);background-attachment:fixed;font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;-webkit-font-smoothing:antialiased;
-  transition:background-color .35s var(--ease),color .35s var(--ease)}
-nav,.module-card,.price-card,.feat-item,.doc-card,.modal,.auth-box,.hero-stats,.nav-cta,.npill,input,select,textarea{
-  transition:background-color .3s var(--ease),border-color .3s var(--ease),color .3s var(--ease),box-shadow .3s var(--ease),transform .2s var(--ease)}
-::selection{background:rgba(56,189,248,.32)}
-:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
-::-webkit-scrollbar{width:10px;height:10px}
-::-webkit-scrollbar-thumb{background:var(--b2);border-radius:10px;border:2px solid transparent;background-clip:content-box}
+body{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;-webkit-font-smoothing:antialiased;transition:background-color .3s,color .3s}
+::selection{background:rgba(2,211,252,.35)}
+:focus-visible{outline:2px solid var(--cyan-brand);outline-offset:2px}
+.nx-ic{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 
-nav{background:var(--nav-bg)!important;-webkit-backdrop-filter:saturate(180%) blur(18px);backdrop-filter:saturate(180%) blur(18px);height:64px}
-.nav-gem{background:var(--grad);box-shadow:var(--glow)}
-.nav-wordmark{font-weight:800;letter-spacing:-.03em;font-size:18px;color:var(--text)}
-.nav-wordmark span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.npill{border-radius:999px;font-size:10px}
-.npill:hover{background:var(--hov)}
-.npill.active{background:var(--accent-dim);color:var(--accent)}
-.nav-cta{border-radius:10px;padding:8px 16px}
-.nav-cta.outline{background:var(--surface);border-color:var(--b2);color:var(--text)}
-.nav-cta.outline:hover{border-color:var(--accent);transform:translateY(-1px)}
-.nav-cta.solid{background:var(--grad);border:0;color:#fff;box-shadow:var(--glow)}
-.nav-cta.solid:hover{transform:translateY(-1px);filter:saturate(1.1)}
-
-.hero h1{font-weight:800;letter-spacing:-.045em;line-height:1.04}
-.hero h1 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero-sub{color:var(--dim)}
-.hero-orb{opacity:.28}
-.hero-badge{background:var(--accent-dim)!important;border-color:var(--b2)!important}
-.hero-stats{background:var(--surface);border-color:var(--b);box-shadow:var(--shadow);border-radius:16px}
-
-.module-card,.price-card,.feat-item,.doc-card{background:var(--surface)!important;border:1px solid var(--b)!important;border-radius:18px!important;box-shadow:var(--shadow)}
-.module-card:hover,.price-card:hover,.doc-card:hover{border-color:var(--accent)!important;box-shadow:var(--glow);transform:translateY(-4px)}
-.compliance-board,.pipeline-step{background:var(--surface)!important;border-color:var(--b)!important;box-shadow:var(--shadow)}
-
-.modal,.modal-ovl .modal,.auth-box{background:var(--surface)!important;border:1px solid var(--b2)!important;border-radius:22px!important;box-shadow:0 30px 80px -20px rgba(0,0,0,.55)}
-.modal-ovl{background:var(--ov)!important;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
-.auth-wall{background:var(--bg)!important;background-image:var(--mesh)!important}
-input,select,textarea{background:var(--panel)!important;color:var(--text)!important;border-color:var(--b2)!important;border-radius:11px!important}
-input::placeholder,textarea::placeholder{color:var(--muted)!important}
-input:focus,select:focus,textarea:focus{border-color:var(--accent)!important;box-shadow:0 0 0 4px var(--accent-glow)!important;outline:none}
-button[class*="solid"],.btn-primary,.btn-solid{background:var(--grad)!important;color:#fff!important;border:0!important}
-.auth-tab.active,.auth-tabs .active{background:var(--grad)!important;color:#fff!important}
-[data-theme="light"] .live-demo-panel,[data-theme="light"] .ldp-body{background:var(--surface)!important;color:var(--text)}
-[data-theme="light"] [style*="color:#fff"],[data-theme="light"] [style*="color:white"]{color:var(--text)!important}
-
-/* Corverxis logo */
-.corv-logo{display:inline-block;margin-bottom:22px;border-radius:16px;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--b);line-height:0}
-.corv-logo img{display:block;width:220px;height:auto}
-.corv-logo-foot{height:32px;width:auto;border-radius:8px;border:1px solid var(--b)}
-@media (max-width:600px){.corv-logo img{width:170px}}
-/* contrast fixes */
-.auth-title{color:var(--text)!important}
-.hbtn.primary,.price-cta.prim{background:var(--grad)!important;color:#fff!important;box-shadow:var(--glow)}
-.hbtn{border-radius:12px}.price-cta{border-radius:11px}
-.hbtn.ghost{background:var(--surface);box-shadow:var(--shadow)}
 /* theme switch */
-#themeBtn{display:inline-flex;align-items:center;height:36px;padding:0;border:0;background:transparent;border-radius:999px;cursor:pointer}
-.theme-switch{position:relative;display:inline-flex;align-items:center;width:68px;height:36px;border-radius:999px;background:var(--panel);border:1px solid var(--b2)}
-.theme-switch:hover{border-color:var(--accent)}
-.theme-switch .ts-ic{position:absolute;top:50%;width:16px;height:16px;transform:translateY(-50%);color:var(--muted);z-index:1;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.theme-switch .ts-sun{left:9px}.theme-switch .ts-moon{right:9px}
-.theme-switch .ts-knob{position:absolute;top:3px;left:3px;width:28px;height:28px;border-radius:50%;background:var(--grad);box-shadow:0 2px 8px rgba(0,0,0,.28);transition:transform .38s var(--ease)}
-:root:not([data-theme="light"]) .theme-switch .ts-knob{transform:translateX(32px)}
-[data-theme="light"] .theme-switch .ts-sun,:root:not([data-theme="light"]) .theme-switch .ts-moon{color:#fff}
+.theme-btn{display:inline-flex;padding:0;border:0;background:none;cursor:pointer;border-radius:99px;flex:none}
+.theme-switch{position:relative;display:block;width:66px;height:34px;border-radius:99px;background:var(--panel);border:1px solid var(--b2)}
+.ts-ic{position:absolute;top:8px;width:16px;height:16px;z-index:1;fill:none;stroke:var(--muted);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ts-sun{left:8px}.ts-moon{right:8px}
+.ts-knob{position:absolute;top:2px;left:2px;width:28px;height:28px;border-radius:50%;background:var(--grad);transition:transform .35s var(--ease)}
+:root:not([data-theme="light"]) .ts-knob{transform:translateX(32px)}
+[data-theme="light"] .ts-sun,:root:not([data-theme="light"]) .ts-moon{stroke:#021830}
+
+/* ── navy brand surfaces (same in both themes) ── */
+nav,.hero,.nx-brand,.nx-top,footer{
+  --bg:#021830;--surface:#06264A;--panel:#0A2F57;--b:rgba(2,211,252,.16);--b2:rgba(2,211,252,.3);
+  --text:#FFFFFF;--dim:#B8D4EA;--muted:#85ABCB;--accent:#02D3FC;--link:#4FE0FF;--accent-dim:rgba(2,211,252,.13);--gold:#FFD166;--emerald:#3CE6B0;color:var(--text)}
+nav{background:#021830!important;height:68px;border-bottom:1px solid var(--b);backdrop-filter:none}
+.nav-gem{background:var(--grad);border-radius:11px}
+.nav-wordmark{font-size:19px;font-weight:800;letter-spacing:-.03em;color:#fff}.nav-wordmark span{color:#02D3FC}
+.npill{font-family:inherit;font-size:13.5px;font-weight:500;letter-spacing:0;color:var(--dim)}
+.npill:hover{color:#fff;background:rgba(255,255,255,.07)}.npill.active{color:#02D3FC;background:var(--accent-dim)}
+.nav-cta{font-family:inherit;font-size:13px;font-weight:600;letter-spacing:0;border-radius:10px;padding:9px 16px}
+.nav-cta.outline{background:transparent;border:1px solid var(--b2);color:#fff}.nav-cta.outline:hover{border-color:#02D3FC;color:#02D3FC}
+.nav-cta.solid{background:var(--grad);border:0;color:#021830;box-shadow:var(--glow)}
+.hero{background:radial-gradient(900px 500px at 50% -10%,rgba(2,211,252,.16),transparent 65%),#021830;min-height:0;padding-top:40px;padding-bottom:72px}
+.hero .hero-orb{display:none}
+.corv-logo{display:block;margin:0 auto 8px;border:0;box-shadow:none;border-radius:0}.corv-logo img{width:min(440px,86vw);height:auto;display:block}
+.corv-logo-foot{height:34px;width:auto;border:0}
+.hero h1{font-family:inherit;font-weight:800;font-size:clamp(38px,6vw,72px);letter-spacing:-.04em;line-height:1.05;color:#fff}
+.hero h1 em{font-style:normal;color:#02D3FC}
+.hero-sub{color:#B8D4EA;margin:14px auto 32px}
+.hero-badge{background:var(--accent-dim);border-color:var(--b2);color:#4FE0FF}
+.hero-btns{margin-bottom:44px}
+.hero-stats{background:#06264A;border:1px solid var(--b);border-radius:18px;box-shadow:var(--shadow)}
+
+/* buttons */
+.hbtn,.price-cta{font-family:inherit;font-size:14px;font-weight:700;letter-spacing:0;border-radius:12px}
+.hbtn.primary,.price-cta.prim{background:var(--grad)!important;color:#021830!important;box-shadow:var(--glow);border:0}
+.hbtn.ghost,.price-cta.sec{background:transparent;border:1px solid var(--b2);color:var(--text)}
+
+/* content */
+.section-title,.section h2{letter-spacing:-.035em;font-weight:800;font-family:inherit}
+.module-card,.price-card,.feat-item,.doc-card,.compliance-board,.pipeline-step{background:var(--surface)!important;border:1px solid var(--b)!important;border-radius:18px!important;box-shadow:var(--shadow)}
+.module-card:hover,.price-card:hover,.doc-card:hover{border-color:var(--cyan-brand)!important;transform:translateY(-4px)}
+.modal,.modal-ovl .modal{background:var(--surface);border:1px solid var(--b2);border-radius:22px;box-shadow:0 30px 80px -20px rgba(0,8,20,.6)}
+.modal-ovl{background:rgba(2,16,32,.68);backdrop-filter:blur(8px)}
+.modal input,.modal select,.modal textarea{background:var(--field)!important;color:var(--text)!important;border-color:var(--b2)!important}
+footer{background:#021830}
+
+/* ── SIGN IN ── */
+.auth-wall,.auth-wall[style]{position:fixed;inset:0;z-index:99999;padding:0;background:var(--bg);align-items:stretch;justify-content:stretch;backdrop-filter:none;overflow:auto}
+.nx-brand{flex:1.05;display:flex;flex-direction:column;justify-content:space-between;gap:26px;padding:38px clamp(28px,4.5vw,68px);min-height:100%;height:max-content;
+  background:radial-gradient(700px 500px at 0% 100%,rgba(2,211,252,.14),transparent 65%),#021830}
+.nx-logo{width:min(400px,100%);height:auto;margin-left:-14px}
+.nx-kicker{font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:#02D3FC;margin-bottom:14px}
+.nx-brand h1{font-size:clamp(32px,3.6vw,52px);line-height:1.08;letter-spacing:-.04em;font-weight:800;color:#fff}
+.nx-brand h1 em{font-style:normal;color:#02D3FC}
+.nx-lead{color:#B8D4EA;font-size:16px;line-height:1.65;max-width:470px;margin:16px 0 26px}
+.nx-feats{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:620px}
+.nx-feats li{display:flex;gap:11px;padding:14px;border-radius:14px;background:rgba(2,211,252,.06);border:1px solid rgba(2,211,252,.15)}
+.nx-feats i{width:26px;height:26px;border-radius:8px;background:var(--grad);color:#021830;display:grid;place-items:center;flex:none}.nx-feats i .nx-ic{width:15px;height:15px;stroke-width:3}
+.nx-feats b{display:block;font-size:13.5px;color:#fff;margin-bottom:3px}.nx-feats span{font-size:12.5px;color:#85ABCB;line-height:1.45;display:block}
+.nx-trust{display:flex;gap:8px;flex-wrap:wrap}.nx-trust span{font-size:12px;color:#B8D4EA;border:1px solid rgba(2,211,252,.25);padding:5px 12px;border-radius:99px}
+.nx-auth{flex:.95;display:flex;flex-direction:column;align-items:center;padding:20px 24px 36px;background:var(--bg);min-height:100%;height:max-content}
+.nx-auth-top{align-self:flex-end}
+.auth-box{margin:auto;width:100%;max-width:420px;background:var(--surface);border:1px solid var(--b);border-radius:24px;padding:34px;box-shadow:var(--shadow);text-align:left}
+.nx-logo-m{display:none}
+.auth-title{font-size:25px;font-weight:800;letter-spacing:-.03em;color:var(--text);margin:0}.auth-title span{color:var(--accent)}
+.auth-sub{color:var(--muted);font-size:14px;margin:4px 0 20px}
+.nx-seg{display:flex;gap:4px;padding:4px;border-radius:13px;background:var(--panel);border:1px solid var(--b);margin-bottom:18px}
+.nx-seg button{flex:1;padding:10px;border:0;border-radius:10px;background:none;color:var(--dim);font:600 14px inherit;font-family:inherit;cursor:pointer}
+.nx-seg button.on{background:var(--grad);color:#021830;box-shadow:var(--glow)}
+.nx-field{display:block;margin-bottom:14px}.nx-field>span{display:block;font-size:12.5px;font-weight:600;color:var(--dim);margin-bottom:6px}
+.nx-input{display:flex;align-items:center;gap:10px;padding:0 14px;border:1px solid var(--b2);border-radius:12px;background:var(--field);color:var(--muted)}
+.nx-input:focus-within{border-color:var(--cyan-brand);box-shadow:0 0 0 4px var(--accent-glow);color:var(--accent)}
+.nx-input input{flex:1;min-width:0;border:0;outline:0!important;background:none;color:var(--text);font:400 15px inherit;font-family:inherit;padding:13px 0}
+.nx-btn{width:100%;display:flex;align-items:center;justify-content:center;gap:8px;padding:14px;border:0;border-radius:12px;background:var(--grad);color:#021830;font-family:inherit;font-size:15px;font-weight:700;cursor:pointer;box-shadow:var(--glow);transition:transform .15s,filter .15s}
+.nx-btn:hover{transform:translateY(-1px);filter:brightness(1.05)}.nx-btn:disabled{opacity:.55;cursor:progress;transform:none}
+.nx-btn.sm{width:auto;padding:8px 14px;font-size:13px}
+.nx-link{background:none;border:0;padding:0;color:var(--link);font:600 13px inherit;font-family:inherit;cursor:pointer}
+.nx-right{text-align:right;margin:-4px 0 16px}.nx-center{text-align:center;margin-top:14px}
+.nx-hint{font-size:12.5px;color:var(--muted);margin:-4px 0 14px;line-height:1.55}
+.nx-check{display:flex;gap:10px;margin-bottom:16px;font-size:13px;color:var(--dim);line-height:1.5;cursor:pointer}
+.nx-check input{width:17px;height:17px;accent-color:#02D3FC;flex:none;margin-top:1px}.nx-check a{color:var(--link);font-weight:600}
+.nx-msg{padding:11px 14px;border-radius:11px;font-size:13px;line-height:1.5;margin-bottom:14px}
+.nx-msg.err{color:var(--coral);background:var(--coral2);border:1px solid var(--coral)}.nx-msg.ok{color:var(--link);background:var(--accent-dim);border:1px solid var(--b2)}
+.nx-secure{display:flex;justify-content:center;align-items:center;gap:6px;margin-top:18px;font-size:12px;color:var(--muted)}.nx-secure .nx-ic{width:13px;height:13px}
+@media(max-width:860px){.nx-brand{display:none}.nx-auth{flex:1}.nx-logo-m{display:block;width:100%;border-radius:14px;margin-bottom:22px}.auth-box{padding:24px}}
+
+/* ── WORKSPACE ── */
+#liveDemoModal{padding:0;align-items:stretch;justify-content:stretch;background:var(--bg);backdrop-filter:none}
+.nx-app{width:100%;height:100%;display:flex;flex-direction:column;background:var(--bg)}
+.nx-top{display:flex;align-items:center;gap:12px;padding:10px 18px;background:#021830;border-bottom:2px solid #02D3FC;flex-shrink:0}
+.nx-mark{width:40px;height:45px;object-fit:contain}
+.nx-title{flex:1;min-width:0;line-height:1.2}.nx-title b{font-size:18px;letter-spacing:-.02em;color:#fff}.nx-title b span{color:#02D3FC}.nx-title small{display:block;font-size:11.5px;color:#85ABCB}
+.nx-status{display:flex;align-items:center;gap:7px;font-size:12.5px;color:#B8D4EA;white-space:nowrap}.nx-status i{width:8px;height:8px;border-radius:50%;background:#02D3FC;box-shadow:0 0 8px #02D3FC}
+.nx-plan{display:flex;align-items:center;gap:10px;font-size:12px;color:#85ABCB}
+.nx-icon{width:36px;height:36px;display:grid;place-items:center;border-radius:10px;border:1px solid rgba(2,211,252,.25);background:none;color:#B8D4EA;cursor:pointer;flex:none}.nx-icon:hover{color:#02D3FC;border-color:#02D3FC}
+.nx-work{flex:1;display:flex;min-height:0}
+.nx-config{width:370px;flex:none;padding:20px;background:var(--surface);border-right:1px solid var(--b)}
+.nx-step{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:700;margin:4px 0 14px}.nx-step i{width:24px;height:24px;border-radius:8px;background:var(--grad);color:#021830;display:grid;place-items:center;font-size:12px;font-style:normal}.nx-step em{font-style:normal;font-weight:500;font-size:12px;color:var(--muted)}
+.nx-config .nx-field input,.nx-config .nx-field select,.nx-config .nx-field textarea{width:100%;padding:11px 12px;border-radius:11px;border:1px solid var(--b2);background:var(--field);color:var(--text);font-family:inherit;font-size:14px;outline:0}
+.nx-config .nx-field input:focus,.nx-config .nx-field select:focus,.nx-config .nx-field textarea:focus{border-color:var(--cyan-brand);box-shadow:0 0 0 4px var(--accent-glow)}
+.nx-config textarea{resize:vertical}
+.nx-drop{display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center;padding:18px;margin-bottom:14px;border:1.5px dashed var(--b2);border-radius:14px;background:var(--panel);cursor:pointer;color:var(--accent)}
+.nx-drop:hover{border-color:var(--cyan-brand)}.nx-drop b{font-size:13px;color:var(--text)}.nx-drop small{font-size:11px;color:var(--muted)}
+.nx-sub{font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:22px 0 9px}
+#ldpGenBtn{margin-top:6px}
+#ldpSavedList{display:flex;flex-direction:column;gap:6px;max-height:180px;overflow-y:auto}
+#ldpFilesItems{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+.nx-examples{display:flex;flex-direction:column;gap:6px}
+.ldp-ex-btn{font-family:inherit;font-size:13px;padding:10px 12px;border-radius:10px;background:var(--panel);border:1px solid var(--b);color:var(--dim)}.ldp-ex-btn:hover{border-color:var(--cyan-brand);color:var(--text)}
+.nx-output{flex:1;min-width:0;display:flex;flex-direction:column;padding:18px 22px 22px;gap:14px}
+.nx-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;min-height:34px}
+#ldpOutTitle{font-size:15px;font-weight:700}
+.nx-tools{display:flex;gap:6px;flex-wrap:wrap}
+.nx-tool{padding:7px 13px;border-radius:9px;border:1px solid var(--b2);background:var(--surface);color:var(--text);font-family:inherit;font-size:12.5px;font-weight:600;cursor:pointer}.nx-tool:hover{border-color:var(--cyan-brand)}.nx-tool.hi{background:var(--grad);border:0;color:#021830}
+#ldpEmpty,#ldpThinking,#ldpDoc{flex:1;min-height:0;background:var(--surface);border:1px solid var(--b);border-radius:18px;box-shadow:var(--shadow)}
+#ldpEmpty,#ldpThinking{flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px;gap:10px}
+#ldpEmpty h3{font-size:19px;letter-spacing:-.02em}#ldpEmpty p{font-size:14px;color:var(--muted);max-width:360px;line-height:1.65}
+.nx-paper{width:76px;height:76px;border-radius:22px;background:var(--accent-dim);color:var(--accent);display:grid;place-items:center;margin-bottom:6px}.nx-paper .nx-ic{width:36px;height:36px;stroke-width:1.5}
+#ldpDots{display:flex;gap:8px}#ldpDots i{width:11px;height:11px;border-radius:50%;background:var(--cyan-brand);animation:ldpb .9s ease-in-out infinite}#ldpDots i:nth-child(1){animation-delay:-.2s}#ldpDots i:nth-child(2){animation-delay:-.1s}
+#ldpThinkTxt{font-size:13px;color:var(--muted)}
+#ldpDoc{flex-direction:column;overflow-y:auto}
+#ldpDocMeta{padding:14px 28px;background:var(--panel);border-bottom:1px solid var(--b);display:flex;gap:22px;flex-wrap:wrap;flex-shrink:0}
+#ldpDocContent{padding:30px clamp(20px,4vw,56px);font-size:15px;line-height:1.8;color:var(--text);max-width:880px;width:100%}
+.ldp-doc-content p,.ldp-doc-content li,.ldp-doc-content td{color:var(--dim)!important}
+.ldp-doc-content h1,.ldp-doc-content h2,.ldp-doc-content h3,.ldp-doc-h1,.ldp-doc-h2{color:var(--text)!important}
+@media(max-width:860px){.nx-status,.nx-plan span,.nx-title small{display:none}.nx-top{gap:7px;padding:8px 10px}.nx-mark{display:none}.nx-work{flex-direction:column;overflow-y:auto}.nx-config{width:100%;border-right:0;overflow:visible!important}.nx-output{min-height:70vh;flex:none;padding:14px}}
+
+/* other overlays use the brand navy */
+#paywallScreen,#mfaVerifyScreen,#mfaSetupModal,#mfaDisableModal,#privacyModal{
+  --bg:#021830;--surface:#06264A;--panel:#0A2F57;--field:#042040;--b:rgba(2,211,252,.16);--b2:rgba(2,211,252,.3);--text:#fff;--dim:#B8D4EA;--muted:#85ABCB;--accent:#02D3FC;background:rgba(2,24,48,.96)!important}
+#mfaVerifyScreen>div,#mfaSetupModal>div,#mfaDisableModal>div{background:#06264A!important}
+.auth-user-bar{top:76px;background:var(--surface);border:1px solid var(--b2);border-radius:12px;box-shadow:var(--shadow)}
+.auth-user-name{color:var(--text);font-family:inherit}
+/* blend the logo's navy into the brand panels */
+.nx-logo,.corv-logo img{mix-blend-mode:lighten}
+html,body{overflow-x:hidden}
+@media(max-width:1180px){.nav-pills{display:none}}
+@media(max-width:720px){nav{padding:0 12px;gap:8px}nav .nav-right .nav-cta:not(.solid){display:none!important}nav .nav-cta{padding:8px 11px}nav .nav-wordmark{font-size:16px}.nav-gem{display:none}
+  .hero{padding-left:16px;padding-right:16px}.hero-stats{flex-wrap:wrap}.hero-stats>*{flex:1 1 50%}.auth-user-bar{left:12px;right:12px;justify-content:space-between}}
+@media(max-width:480px){.nx-title{display:none}.nx-plan{flex:1}}
+@media(max-width:860px){.auth-wall,.auth-wall[style]{flex-direction:column}.nx-auth{width:100%;flex:none;height:auto;padding:16px}}
 @media (prefers-reduced-motion:reduce){*{transition-duration:.01ms!important;animation-duration:.01ms!important}}
 </style>
 
@@ -555,7 +621,7 @@ button[class*="solid"],.btn-primary,.btn-solid{background:var(--grad)!important;
     <button class="npill" onclick="scrollTo('pricing')">Pricing</button>
   </div>
   <div class="nav-right">
-    <button id="themeBtn" onclick="toggleTheme()" type="button"></button>
+    <button type="button" class="theme-btn" onclick="toggleTheme()"></button>
     <a class="nav-cta outline" href="nexgen-console.html">← Console</a>
     <button class="nav-cta outline" onclick="showNglUpgradeWall()" id="navUpgradeBtn" style="border-color:rgba(255,209,102,.4);color:var(--gold);display:none">⚡ Upgrade</button>
     <button class="nav-cta solid" onclick="openLiveDemo()">🚀 Launch App</button>
@@ -570,7 +636,7 @@ button[class*="solid"],.btn-primary,.btn-solid{background:var(--grad)!important;
     <div class="hero-orb hero-orb-2"></div>
     <div class="hero-orb hero-orb-3"></div>
   </div>
-  <a class="corv-logo corv-logo-hero" href="https://corverxis.com" target="_blank" rel="noopener"><img src="assets/corverxis-logo.jpg" alt="Corverxis Technologies — AI Engineering &amp; Consulting" width="220" height="110" loading="eager"></a>
+  <a class="corv-logo corv-logo-hero" href="https://corverxis.com" target="_blank" rel="noopener"><img src="assets/corverxis-logo-wide.png" alt="Corverxis Technologies — AI Engineering &amp; Consulting" width="220" height="110" loading="eager"></a>
   <div class="hero-badge"><div class="hero-badge-dot"></div>Corverxis Technologies · Life Sciences AI</div>
   <h1>Accelerate Life Sciences<br>with <em>Intelligent AI</em></h1>
   <p class="hero-sub">NexGenLife streamlines every stage of the life sciences journey — from medical device documentation and FDA submissions to drug development, clinical trials, and market launch. Powered by NexGen Ultra.</p>
@@ -1110,7 +1176,7 @@ button[class*="solid"],.btn-primary,.btn-solid{background:var(--grad)!important;
 <!-- FOOTER -->
 <footer>
   <div style="display:flex;align-items:center;gap:8px">
-    <img class="corv-logo-foot" src="assets/corverxis-logo.jpg" alt="Corverxis Technologies" width="64" height="32" loading="lazy">
+    <img class="corv-logo-foot" src="assets/corverxis-logo-wide.png" alt="Corverxis Technologies" width="64" height="32" loading="lazy">
     <span>NexGenLife · Corverxis Technologies Ltd · Accra, Ghana</span>
   </div>
   <div style="display:flex;gap:18px;flex-wrap:wrap">
@@ -1223,41 +1289,22 @@ button[class*="solid"],.btn-primary,.btn-solid{background:var(--grad)!important;
 
 
 <!-- ══ LIVE DEMO MODAL ═════════════════════════════════════════════════ -->
-<div class="modal-ovl" id="liveDemoModal" style="padding:0;align-items:stretch;justify-content:stretch">
-  <div style="width:100%;height:100%;display:flex;flex-direction:column;background:var(--bg)">
-
-    <!-- Header bar -->
-    <div style="display:flex;align-items:center;gap:12px;padding:12px 20px;background:var(--surface);border-bottom:1px solid var(--b);flex-shrink:0">
-      <div style="width:32px;height:32px;border-radius:8px;background:rgba(0,200,255,.12);border:1px solid rgba(0,200,255,.2);display:flex;align-items:center;justify-content:center;font-size:16px">🧬</div>
-      <div style="flex:1">
-        <div style="font-size:14px;font-weight:700;color:var(--text);letter-spacing:-.2px">NexGenLife — Launch App</div>
-        <div style="font-family:var(--mono);font-size:8.5px;color:var(--muted);letter-spacing:1px">POWERED BY NEXGEN ULTRA · GENERATE IN SECONDS</div>
-      </div>
-      <div style="display:flex;align-items:center;gap:7px;font-family:var(--mono);font-size:9px;color:var(--muted)">
-        <div style="width:7px;height:7px;border-radius:50%;background:var(--accent)" id="ldpDot"></div>
-        <span id="ldpStatusTxt">Ready</span>
-      </div>
-      <button onclick="closeModal('liveDemoModal')" style="background:none;border:none;color:var(--muted);font-size:20px;cursor:pointer;padding:2px 8px;line-height:1">&#x2715;</button>
-    </div>
-
-    <!-- API key bar -->
-      <div id="ldpApiBar" style="display:flex;align-items:center;gap:10px;padding:7px 20px;background:rgba(0,200,255,.04);border-bottom:1px solid rgba(0,200,255,.08);flex-shrink:0">
-    <div style="width:7px;height:7px;border-radius:50%;background:#00C8FF;box-shadow:0 0 6px #00C8FF"></div>
-    <span style="font-family:var(--mono);font-size:9px;color:#00C8FF;letter-spacing:1.5px">NEXGEN ULTRA · CONNECTED</span>
-    <span id="ldpUserEmail" style="margin-left:auto;font-family:var(--mono);font-size:8.5px;color:var(--muted)"></span>
-    <span id="nglTrialBadgeBar" style="font-family:var(--mono);font-size:8.5px;padding:2px 9px;border-radius:10px;background:rgba(0,200,255,.1);border:1px solid rgba(0,200,255,.2);color:#00C8FF"></span>
-    <button id="nglInAppUpgradeBtn" onclick="showNglUpgradeWall()" style="display:none;padding:4px 12px;border-radius:5px;font-family:var(--mono);font-size:8.5px;font-weight:700;letter-spacing:.5px;background:linear-gradient(135deg,rgba(255,209,102,.18),rgba(255,107,107,.12));border:1px solid rgba(255,209,102,.45);color:var(--gold);cursor:pointer;transition:all .15s" onmouseover="this.style.background='linear-gradient(135deg,rgba(255,209,102,.28),rgba(255,107,107,.2))'" onmouseout="this.style.background='linear-gradient(135deg,rgba(255,209,102,.18),rgba(255,107,107,.12))'">⚡ Upgrade Plan</button>
-  </div>
-
-    <!-- Main two-column body -->
-    <div style="display:flex;flex:1;min-height:0;overflow:hidden">
-
-      <!-- LEFT: Config -->
-      <div style="width:300px;flex-shrink:0;border-right:1px solid var(--b);display:flex;flex-direction:column;overflow-y:auto;padding:16px">
-
-        <div style="font-family:var(--mono);font-size:8px;color:var(--muted);letter-spacing:2px;text-transform:uppercase;margin-bottom:5px">Document Type</div>
-        <select id="ldpDocType" onchange="ldpUpdatePrompt()"
-          style="width:100%;background:var(--panel);border:1px solid var(--b2);border-radius:6px;padding:8px 10px;font-family:var(--mono);font-size:11px;color:var(--text);outline:none;appearance:none;margin-bottom:10px">
+<div class="modal-ovl" id="liveDemoModal">
+  <div class="nx-app">
+    <header class="nx-top">
+      <img class="nx-mark" src="assets/corverxis-mark.png" alt="Corverxis">
+      <div class="nx-title"><b>NexGen<span>Life</span></b><small>AI Document Studio</small></div>
+      <div class="nx-status"><i id="ldpDot"></i><span id="ldpStatusTxt">Ready</span></div>
+      <div id="ldpApiBar" class="nx-plan"><span id="ldpUserEmail"></span><span id="nglTrialBadgeBar" style="display:none"></span><button id="nglInAppUpgradeBtn" class="nx-btn sm" onclick="showNglUpgradeWall()" style="display:none">Upgrade</button></div>
+      <button type="button" class="theme-btn" onclick="toggleTheme()"></button>
+      <button class="nx-icon" onclick="openMfaSetup()" title="Two-factor security" aria-label="Two-factor security"><svg class="nx-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z M9 12l2 2 4-4"/></svg></button>
+      <button class="nx-icon" onclick="authSignOut()" title="Sign out" aria-label="Sign out"><svg class="nx-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H5v16h4 M16 8l4 4-4 4 M20 12H9"/></svg></button>
+      <button class="nx-icon" onclick="closeModal('liveDemoModal')" title="Close workspace" aria-label="Close workspace"><svg class="nx-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12 M18 6L6 18"/></svg></button>
+    </header>
+    <div class="nx-work">
+      <div class="nx-config" style="overflow-y:auto">
+        <div class="nx-step"><i>1</i>Describe your document</div>
+        <label class="nx-field"><span>Document type</span><select id="ldpDocType" onchange="ldpUpdatePrompt()">
           <optgroup label="🩺 Medical Device">
             <option value="510k">510(k) Pre-market Notification</option>
             <option value="dhf">Design History File (DHF)</option>
@@ -1316,19 +1363,10 @@ button[class*="solid"],.btn-primary,.btn-solid{background:var(--grad)!important;
             <option value="claims">Patent Claims Drafting</option>
             <option value="ip-strategy">IP Strategy Report</option>
           </optgroup>
-        </select>
-
-        <div style="font-family:var(--mono);font-size:8px;color:var(--muted);letter-spacing:2px;text-transform:uppercase;margin-bottom:5px">Product / Programme</div>
-        <input id="ldpProduct" oninput="ldpUpdatePrompt()" placeholder="e.g. CardioSense 3.0 Cardiac Monitor"
-          style="width:100%;background:var(--panel);border:1px solid var(--b2);border-radius:6px;padding:8px 10px;font-family:var(--mono);font-size:11px;color:var(--text);outline:none;margin-bottom:10px"/>
-
-        <div style="font-family:var(--mono);font-size:8px;color:var(--muted);letter-spacing:2px;text-transform:uppercase;margin-bottom:5px">Indication / Use</div>
-        <input id="ldpIndication" oninput="ldpUpdatePrompt()" placeholder="e.g. Cardiac arrhythmia monitoring"
-          style="width:100%;background:var(--panel);border:1px solid var(--b2);border-radius:6px;padding:8px 10px;font-family:var(--mono);font-size:11px;color:var(--text);outline:none;margin-bottom:10px"/>
-
-        <div style="font-family:var(--mono);font-size:8px;color:var(--muted);letter-spacing:2px;text-transform:uppercase;margin-bottom:5px">Jurisdiction</div>
-        <select id="ldpJurisdiction" onchange="ldpUpdatePrompt()"
-          style="width:100%;background:var(--panel);border:1px solid var(--b2);border-radius:6px;padding:8px 10px;font-family:var(--mono);font-size:11px;color:var(--text);outline:none;appearance:none;margin-bottom:10px">
+        </select></label>
+        <label class="nx-field"><span>Product or programme</span><input id="ldpProduct" oninput="ldpUpdatePrompt()" placeholder="e.g. CardioSense 3.0 Cardiac Monitor"></label>
+        <label class="nx-field"><span>Indication or use</span><input id="ldpIndication" oninput="ldpUpdatePrompt()" placeholder="e.g. Cardiac arrhythmia monitoring"></label>
+        <label class="nx-field"><span>Jurisdiction</span><select id="ldpJurisdiction" onchange="ldpUpdatePrompt()">
           <optgroup label="Americas">
             <option>FDA (United States)</option>
             <option>Health Canada</option>
@@ -1363,94 +1401,27 @@ button[class*="solid"],.btn-primary,.btn-solid{background:var(--grad)!important;
             <option>TGA (Australia)</option>
             <option>Medsafe (New Zealand)</option>
           </optgroup>
-        </select>
-
-        <div style="font-family:var(--mono);font-size:8px;color:var(--muted);letter-spacing:2px;text-transform:uppercase;margin-bottom:5px">Additional Context</div>
-        <textarea id="ldpContext" oninput="ldpUpdatePrompt()" rows="3" placeholder="Device class, study data, target population…"
-          style="width:100%;background:var(--panel);border:1px solid var(--b2);border-radius:6px;padding:8px 10px;font-family:var(--body);font-size:12px;color:var(--text);outline:none;resize:none;margin-bottom:12px"></textarea>
-
-        <!-- Upload Study Data -->
-        <div style="font-family:var(--mono);font-size:8px;color:var(--muted);letter-spacing:2px;text-transform:uppercase;margin-bottom:6px;margin-top:4px">Study Data / Supporting Documents</div>
-        <div id="ldpDropZone" onclick="document.getElementById('ldpFileInput').click()"
-          style="border:2px dashed var(--b2);border-radius:8px;padding:14px 12px;text-align:center;cursor:pointer;transition:all .18s;margin-bottom:8px;background:var(--panel)"
-          ondragover="ldpDragOver(event)" ondragleave="ldpDragLeave(event)" ondrop="ldpDrop(event)">
-          <div style="font-size:22px;margin-bottom:5px">📎</div>
-          <div style="font-family:var(--mono);font-size:9.5px;color:var(--dim)">Drop files or <span style="color:var(--accent)">click to upload</span></div>
-          <div style="font-family:var(--mono);font-size:8px;color:var(--muted);margin-top:3px">PDF · DOCX · TXT · CSV · XLSX · PPTX · PNG · JPG</div>
-        </div>
-        <input type="file" id="ldpFileInput" multiple accept=".pdf,.doc,.docx,.txt,.csv,.xlsx,.xls,.pptx,.ppt,.png,.jpg,.jpeg,.gif,.bmp"
-          style="display:none" onchange="ldpFilesSelected(this.files)"/>
-
-        <!-- Uploaded files list -->
-        <div id="ldpFilesList" style="display:none;margin-bottom:10px">
-          <div style="font-family:var(--mono);font-size:8px;color:var(--muted);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:5px">Uploaded Files</div>
-          <div id="ldpFilesItems" style="display:flex;flex-direction:column;gap:4px"></div>
-        </div>
-
-
-        <button id="ldpGenBtn" onclick="ldpGenerate()"
-          style="width:100%;padding:12px;background:var(--accent);color:#04080E;border:none;border-radius:8px;font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.8px;cursor:pointer;transition:all .18s;margin-bottom:14px">
-          <span id="ldpBtnTxt">&#9654; Generate Document</span>
-        </button>
-
-        <!-- Saved documents -->
-        <div style="font-family:var(--mono);font-size:8px;color:var(--muted);letter-spacing:2px;text-transform:uppercase;margin-bottom:6px;display:flex;align-items:center;justify-content:space-between">
-          <span>Saved Documents</span>
-          <span id="ldpSavedCount" style="color:var(--accent)"></span>
-        </div>
-        <div id="ldpSavedList" style="display:flex;flex-direction:column;gap:4px;margin-bottom:14px;max-height:160px;overflow-y:auto"></div>
-
-        <!-- Quick examples -->
-        <div style="font-family:var(--mono);font-size:8px;color:var(--muted);letter-spacing:2px;text-transform:uppercase;margin-bottom:7px">Quick Examples</div>
-        <div style="display:flex;flex-direction:column;gap:5px">
-          <button class="ldp-ex-btn" onclick="ldpExample('510k','CardioSense 3.0 Wearable ECG','Cardiac arrhythmia monitoring in adults','FDA (United States)')">🩺 510(k) — Cardiac ECG Monitor</button>
-          <button class="ldp-ex-btn" onclick="ldpExample('ind','NX-401 Anticoagulant','Acute venous thromboembolism treatment','FDA (United States)')">💊 IND — Anticoagulant Drug</button>
-          <button class="ldp-ex-btn" onclick="ldpExample('protocol','CARDIO-TRIAL-001','Phase III superiority trial, 500 patients','EMA (European Union)')">👥 Phase III Clinical Protocol</button>
-          <button class="ldp-ex-btn" onclick="ldpExample('sop','NexGen Biotech QMS','Biological sample handling and storage','FDA (United States)')">⚙️ SOP — Sample Handling</button>
-          <button class="ldp-ex-btn" onclick="ldpExample('risk','AI-PathDx Pathology Device','AI-assisted cancer slide analysis','EMA (European Union)')">⚠️ ISO 14971 Risk Management</button>
-        </div>
+        </select></label>
+        <label class="nx-field"><span>Additional context</span><textarea id="ldpContext" oninput="ldpUpdatePrompt()" rows="3" placeholder="Device class, study data, target population…"></textarea></label>
+        <div class="nx-step"><i>2</i>Add supporting files <em>optional</em></div>
+        <div id="ldpDropZone" class="nx-drop" onclick="document.getElementById('ldpFileInput').click()" ondragover="ldpDragOver(event)" ondragleave="ldpDragLeave(event)" ondrop="ldpDrop(event)">
+          <svg class="nx-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4 M7 9l5-5 5 5 M4 16v4h16v-4"/></svg><b>Drop files or click to upload</b><small>PDF · DOCX · TXT · CSV · XLSX · PPTX · PNG · JPG</small></div>
+        <input type="file" id="ldpFileInput" multiple accept=".pdf,.doc,.docx,.txt,.csv,.xlsx,.xls,.pptx,.ppt,.png,.jpg,.jpeg,.gif,.bmp" style="display:none" onchange="ldpFilesSelected(this.files)">
+        <div id="ldpFilesList" style="display:none"><div class="nx-sub">Uploaded files</div><div id="ldpFilesItems"></div></div>
+        <button id="ldpGenBtn" class="nx-btn" onclick="ldpGenerate()"><span id="ldpBtnTxt">&#9654; Generate Document</span></button>
+        <div class="nx-sub">Saved documents <span id="ldpSavedCount"></span></div><div id="ldpSavedList"></div>
+        <div class="nx-sub">Quick examples</div><div class="nx-examples"><button class="ldp-ex-btn" onclick="ldpExample('510k','CardioSense 3.0 Wearable ECG','Cardiac arrhythmia monitoring in adults','FDA (United States)')">🩺 510(k) — Cardiac ECG Monitor</button><button class="ldp-ex-btn" onclick="ldpExample('ind','NX-401 Anticoagulant','Acute venous thromboembolism treatment','FDA (United States)')">💊 IND — Anticoagulant Drug</button><button class="ldp-ex-btn" onclick="ldpExample('protocol','CARDIO-TRIAL-001','Phase III superiority trial, 500 patients','EMA (European Union)')">👥 Phase III Clinical Protocol</button><button class="ldp-ex-btn" onclick="ldpExample('sop','NexGen Biotech QMS','Biological sample handling and storage','FDA (United States)')">⚙️ SOP — Sample Handling</button><button class="ldp-ex-btn" onclick="ldpExample('risk','AI-PathDx Pathology Device','AI-assisted cancer slide analysis','EMA (European Union)')">⚠️ ISO 14971 Risk Management</button></div>
       </div>
-
-      <!-- RIGHT: Output -->
-      <div style="flex:1;display:flex;flex-direction:column;min-width:0;overflow:hidden">
-
-        <!-- Output toolbar -->
-        <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 18px;background:var(--surface);border-bottom:1px solid var(--b);flex-shrink:0">
-          <span id="ldpOutTitle" style="font-family:var(--mono);font-size:9.5px;color:var(--dim);letter-spacing:1px;text-transform:uppercase">Document Output</span>
-          <div style="display:flex;gap:6px">
-            <button id="ldpCopyBtn" onclick="ldpCopy()" style="display:none;padding:5px 12px;border-radius:5px;font-family:var(--mono);font-size:8.5px;background:transparent;border:1px solid var(--b2);color:var(--muted);cursor:pointer">&#x2398; Copy</button>
-            <button id="ldpDlBtn" onclick="ldpDownload()" style="display:none;padding:5px 12px;border-radius:5px;font-family:var(--mono);font-size:8.5px;background:transparent;border:1px solid var(--b2);color:var(--muted);cursor:pointer">&#8595; .md</button>
-            <button id="ldpWordBtn" onclick="ldpDownloadWord()" title="Download as Microsoft Word (.doc) — open in Word or upload to Google Docs" style="display:none;padding:5px 12px;border-radius:5px;font-family:var(--mono);font-size:8.5px;background:transparent;border:1px solid rgba(74,144,226,.4);color:#5B9BD5;cursor:pointer;transition:all .13s" onmouseover="this.style.borderColor='#5B9BD5';this.style.color='#7FB3E8'" onmouseout="this.style.borderColor='rgba(74,144,226,.4)';this.style.color='#5B9BD5'">&#128462; Word (.doc)</button>
-            <button id="ldpGoogleDocsBtn" onclick="ldpOpenGoogleDocs()" title="Export to Google Docs — opens in a new tab" style="display:none;padding:5px 12px;border-radius:5px;font-family:var(--mono);font-size:8.5px;background:transparent;border:1px solid rgba(52,168,83,.4);color:#34A853;cursor:pointer;transition:all .13s" onmouseover="this.style.borderColor='#34A853';this.style.color='#5FCB77'" onmouseout="this.style.borderColor='rgba(52,168,83,.4)';this.style.color='#34A853'">&#128441; Google Docs</button>
-            <button id="ldpPdfBtn" onclick="ldpPrint()" title="Print or save as PDF via browser print dialog" style="display:none;padding:5px 12px;border-radius:5px;font-family:var(--mono);font-size:8.5px;background:transparent;border:1px solid rgba(231,76,60,.4);color:#E74C3C;cursor:pointer;transition:all .13s" onmouseover="this.style.borderColor='#E74C3C';this.style.color='#FF6B5B'" onmouseout="this.style.borderColor='rgba(231,76,60,.4)';this.style.color='#E74C3C'">&#128424; PDF (Print)</button>
-            <button id="ldpSaveBtn" onclick="ldpSaveDocument()" style="display:none;padding:5px 12px;border-radius:5px;font-family:var(--mono);font-size:8.5px;background:rgba(0,200,255,.1);border:1px solid rgba(0,200,255,.2);color:var(--accent);cursor:pointer">&#9997; Save</button>
-            <button id="ldpPrintBtn" onclick="ldpPrint()" style="display:none;padding:5px 12px;border-radius:5px;font-family:var(--mono);font-size:8.5px;background:transparent;border:1px solid var(--b2);color:var(--muted);cursor:pointer">&#128424; Print</button>
-          </div>
+      <div class="nx-output">
+        <div class="nx-bar"><span id="ldpOutTitle">Document Output</span><div class="nx-tools">
+          <button id="ldpCopyBtn" class="nx-tool " onclick="ldpCopy()" style="display:none">Copy</button><button id="ldpDlBtn" class="nx-tool " onclick="ldpDownload()" style="display:none">Download</button><button id="ldpWordBtn" class="nx-tool " onclick="ldpDownloadWord()" style="display:none">Word</button><button id="ldpGoogleDocsBtn" class="nx-tool " onclick="ldpOpenGoogleDocs()" style="display:none">Google Docs</button><button id="ldpPdfBtn" class="nx-tool " onclick="ldpPrint()" style="display:none">PDF</button><button id="ldpSaveBtn" class="nx-tool hi" onclick="ldpSaveDocument()" style="display:none">Save</button><button id="ldpPrintBtn" class="nx-tool " onclick="ldpPrint()" style="display:none">Print</button>
+        </div></div>
+        <div id="ldpEmpty" style="display:flex">
+          <div class="nx-paper"><svg class="nx-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z M14 3v5h5 M9 13h6 M9 17h4"/></svg></div>
+          <h3>Ready when you are</h3><p>Choose a document type, describe your product and select Generate. Your draft appears here.</p>
         </div>
-
-        <!-- Empty state -->
-        <div id="ldpEmpty" style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px">
-          <div style="font-size:52px;margin-bottom:16px">🧬</div>
-          <div style="font-size:16px;font-weight:700;color:var(--text);margin-bottom:8px">Ready to generate</div>
-          <div style="font-size:13px;color:var(--muted);max-width:340px;line-height:1.7">Select a document type, enter your product details, and click Generate. NexGen Ultra produces complete, submission-ready regulatory documents in seconds.</div>
-        </div>
-
-        <!-- Thinking -->
-        <div id="ldpThinking" style="display:none;flex:1;flex-direction:column;align-items:center;justify-content:center;gap:14px">
-          <div style="display:flex;gap:7px" id="ldpDots">
-            <div style="width:10px;height:10px;border-radius:50%;background:var(--accent);animation:ldpb .9s ease-in-out -.2s infinite"></div>
-            <div style="width:10px;height:10px;border-radius:50%;background:var(--accent);animation:ldpb .9s ease-in-out -.1s infinite"></div>
-            <div style="width:10px;height:10px;border-radius:50%;background:var(--accent);animation:ldpb .9s ease-in-out 0s infinite"></div>
-          </div>
-          <div id="ldpThinkTxt" style="font-family:var(--mono);font-size:11px;color:var(--muted)">Initialising NexGen Ultra…</div>
-        </div>
-
-        <!-- Document content -->
-        <div id="ldpDoc" style="display:none;flex:1;overflow-y:auto;flex-direction:column">
-          <div id="ldpDocMeta" style="padding:14px 24px;background:rgba(0,200,255,.04);border-bottom:1px solid rgba(0,200,255,.1);display:flex;gap:20px;flex-wrap:wrap;flex-shrink:0"></div>
-          <div id="ldpDocContent" style="flex:1;padding:28px 32px;font-size:13.5px;color:var(--text);line-height:1.85"></div>
-        </div>
-
+        <div id="ldpThinking" style="display:none"><div id="ldpDots"><i></i><i></i><i></i></div><div id="ldpThinkTxt">Initialising NexGen Ultra…</div></div>
+        <div id="ldpDoc" style="display:none"><div id="ldpDocMeta"></div><article id="ldpDocContent" class="ldp-doc-content"></article></div>
       </div>
     </div>
   </div>
@@ -1935,51 +1906,12 @@ async function ldpGenerate() {
 
   try {
     // ── Call our secure backend — API key never exposed to browser ────────
-    var apiEndpoint = '/api/documents/generate';
-    var authToken   = _nglGetToken();
-
-    var resp = await fetch(apiEndpoint, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'Authorization': authToken ? 'Bearer ' + authToken : '',
-        'X-Request-ID': crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(),
-      },
-      body: JSON.stringify({
-        documentType: docType,
-        jurisdiction: jurisdiction,
-        product:      product,
-        indication:   indication,
-        context:      context,
-        systemPrompt: sysprompt,
-        userPrompt:   userPrompt,
-        images:       _ldpImages || [],
-      }),
+    var resp = await _nglApiFetch('/api/documents/generate', 'POST', {
+      documentType: docName.slice(0, 100),
+      jurisdiction: jurisdiction,
+      product:      product.slice(0, 200),
+      indication:   indication.slice(0, 200)
     });
-
-    if (!resp.ok) {
-      var errData = await resp.json().catch(function(){ return {error:{message:'HTTP '+resp.status}}; });
-      var rawMsg = ((errData.error && errData.error.message) || '').toLowerCase();
-      var errMsg;
-
-      if (resp.status === 401) {
-        errMsg = 'Invalid API key. Check your Anthropic key.';
-      } else if (resp.status === 429) {
-        errMsg = 'Too many requests right now — please wait a moment and try again.';
-      } else if (
-        resp.status === 400 &&
-        (rawMsg.includes('credit balance') || rawMsg.includes('insufficient') || rawMsg.includes('billing'))
-      ) {
-        // Never expose our backend API credit/billing status to customers —
-        // they are not the ones managing API usage.
-        errMsg = 'Document generation is temporarily unavailable. Please try again shortly, or contact support@corverxis.com if this continues.';
-      } else if (resp.status >= 500) {
-        errMsg = 'Our document service is temporarily unavailable. Please try again shortly, or contact support@corverxis.com if this continues.';
-      } else {
-        errMsg = 'Something went wrong generating your document. Please try again, or contact support@corverxis.com if this continues.';
-      }
-      throw new Error(errMsg);
-    }
 
     clearInterval(tmIv);
     document.getElementById('ldpThinking').style.display = 'none';
@@ -1989,10 +1921,10 @@ async function ldpGenerate() {
     var metaEl = document.getElementById('ldpDocMeta');
     if (metaEl) metaEl.innerHTML =
       '<div class="ldp-meta-item"><div class="ldp-meta-lbl">Document</div><div class="ldp-meta-val">' + docName + '</div></div>'
-      + '<div class="ldp-meta-item"><div class="ldp-meta-lbl">Product</div><div class="ldp-meta-val">' + product + '</div></div>'
+      + '<div class="ldp-meta-item"><div class="ldp-meta-lbl">Product</div><div class="ldp-meta-val">' + product.replace(/&/g,'&amp;').replace(/</g,'&lt;') + '</div></div>'
       + '<div class="ldp-meta-item"><div class="ldp-meta-lbl">Jurisdiction</div><div class="ldp-meta-val">' + jurisdiction.split(' ')[0] + '</div></div>'
       + '<div class="ldp-meta-item"><div class="ldp-meta-lbl">Generated</div><div class="ldp-meta-val">' + new Date().toLocaleString() + '</div></div>'
-      + '<div class="ldp-meta-item"><div class="ldp-meta-lbl">Model</div><div class="ldp-meta-val">NexGen Ultra (claude-sonnet-4-6)</div></div>';
+      + '<div class="ldp-meta-item"><div class="ldp-meta-lbl">Model</div><div class="ldp-meta-val">NexGen Pro</div></div>';
 
     var contentEl = document.getElementById('ldpDocContent');
     if (contentEl) contentEl.innerHTML = '<span class="ldp-cursor"></span>';
@@ -2788,120 +2720,50 @@ openLiveDemo = function() {
 </script>
 <!-- AUTH WALL -->
 <div class="auth-wall" id="authWall" style="display:flex">
-  <div style="width:100%;max-width:960px;display:flex;gap:32px;align-items:flex-start;padding:20px">
-
-    <!-- LEFT: Product highlights -->
-    <div style="flex:1;display:none" id="authHighlights" class="auth-highlights-panel">
-      <div style="margin-bottom:16px">
-        <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjYwIiBoZWlnaHQ9IjcwIiB2aWV3Qm94PSIwIDAgMjYwIDcwIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPgogIDxyZWN0IHdpZHRoPSIyNjAiIGhlaWdodD0iNzAiIHJ4PSIxMiIgZmlsbD0iIzBCMTcyNSIvPgogIDxyZWN0IHg9IjEiIHk9IjEiIHdpZHRoPSIyNTgiIGhlaWdodD0iNjgiIHJ4PSIxMSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJyZ2JhKDAsMjAwLDI1NSwwLjI1KSIgc3Ryb2tlLXdpZHRoPSIxIi8+CiAgPCEtLSBJY29uIC0tPgogIDxjaXJjbGUgY3g9IjM1IiBjeT0iMzUiIHI9IjIyIiBmaWxsPSJyZ2JhKDAsMjAwLDI1NSwwLjEpIiBzdHJva2U9IiMwMEM4RkYiIHN0cm9rZS13aWR0aD0iMS41Ii8+CiAgPHBhdGggZD0iTTI2IDM1IEwzNSAyNSBMNDQgMzUgTDM1IDQ1IFoiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzAwQzhGRiIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgPGNpcmNsZSBjeD0iMzUiIGN5PSIzNSIgcj0iNCIgZmlsbD0iIzAwQzhGRiIvPgogIDwhLS0gVGV4dCAtLT4KICA8dGV4dCB4PSI2NyIgeT0iMzAiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjRkZGRkZGIiBsZXR0ZXItc3BhY2luZz0iLTAuNSI+Q29ydmVyeGlzPC90ZXh0PgogIDx0ZXh0IHg9IjY3IiB5PSI1MiIgZm9udC1mYW1pbHk9Ikdlb3JnaWEsc2VyaWYiIGZvbnQtc2l6ZT0iMTUiIGZpbGw9IiMwMEM4RkYiIGxldHRlci1zcGFjaW5nPSIxLjUiPlRFQ0hOT0xPR0lFUzwvdGV4dD4KPC9zdmc+" alt="Corverxis Technologies" style="display:block;margin:0 auto;border-radius:10px" width="260" height="70"/>
-      </div>
-      <div style="font-size:28px;font-weight:800;color:var(--text);letter-spacing:-1px;margin-bottom:8px;line-height:1.1">NexGenLife<br><span style="color:var(--accent)">AI Document Studio</span></div>
-      <div style="font-size:13.5px;color:var(--dim);line-height:1.7;margin-bottom:28px">Generate complete, submission-ready regulatory documents in seconds — not weeks.</div>
-
-      <!-- Stats row -->
-      <div style="display:flex;gap:0;border:1px solid rgba(0,200,255,.12);border-radius:10px;overflow:hidden;margin-bottom:24px">
-        <div style="flex:1;padding:14px 12px;text-align:center;border-right:1px solid rgba(0,200,255,.1)">
-          <div style="font-family:var(--mono);font-size:22px;font-weight:700;color:var(--accent);letter-spacing:-1px">80%</div>
-          <div style="font-family:var(--mono);font-size:8px;color:var(--muted);letter-spacing:1px;text-transform:uppercase;margin-top:3px">Faster Docs</div>
-        </div>
-        <div style="flex:1;padding:14px 12px;text-align:center;border-right:1px solid rgba(0,200,255,.1)">
-          <div style="font-family:var(--mono);font-size:22px;font-weight:700;color:var(--accent);letter-spacing:-1px">60+</div>
-          <div style="font-family:var(--mono);font-size:8px;color:var(--muted);letter-spacing:1px;text-transform:uppercase;margin-top:3px">Doc Types</div>
-        </div>
-        <div style="flex:1;padding:14px 12px;text-align:center">
-          <div style="font-family:var(--mono);font-size:22px;font-weight:700;color:var(--accent);letter-spacing:-1px">8</div>
-          <div style="font-family:var(--mono);font-size:8px;color:var(--muted);letter-spacing:1px;text-transform:uppercase;margin-top:3px">Modules</div>
-        </div>
-      </div>
-
-      <!-- Feature list -->
-      <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:24px">
-        <div style="display:flex;align-items:flex-start;gap:10px">
-          <div style="width:22px;height:22px;border-radius:50%;background:rgba(0,200,255,.12);border:1px solid rgba(0,200,255,.2);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:11px">✓</div>
-          <div><div style="font-size:13px;font-weight:600;color:var(--text);margin-bottom:2px">510(k), NDA, BLA & IND Applications</div><div style="font-size:12px;color:var(--muted)">FDA-aligned, eCTD-structured, submission-ready</div></div>
-        </div>
-        <div style="display:flex;align-items:flex-start;gap:10px">
-          <div style="width:22px;height:22px;border-radius:50%;background:rgba(0,200,255,.12);border:1px solid rgba(0,200,255,.2);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:11px">✓</div>
-          <div><div style="font-size:13px;font-weight:600;color:var(--text);margin-bottom:2px">Clinical Trial Protocols & CSRs</div><div style="font-size:12px;color:var(--muted)">ICF, SAP, DSMB Charters — Phase I to III</div></div>
-        </div>
-        <div style="display:flex;align-items:flex-start;gap:10px">
-          <div style="width:22px;height:22px;border-radius:50%;background:rgba(0,200,255,.12);border:1px solid rgba(0,200,255,.2);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:11px">✓</div>
-          <div><div style="font-size:13px;font-weight:600;color:var(--text);margin-bottom:2px">ISO 13485 QMS — SOPs, CAPAs, Audits</div><div style="font-size:12px;color:var(--muted)">Complete quality management documentation</div></div>
-        </div>
-        <div style="display:flex;align-items:flex-start;gap:10px">
-          <div style="width:22px;height:22px;border-radius:50%;background:rgba(0,200,255,.12);border:1px solid rgba(0,200,255,.2);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:11px">✓</div>
-          <div><div style="font-size:13px;font-weight:600;color:var(--text);margin-bottom:2px">US, PCT, EPO & ARIPO Patents</div><div style="font-size:12px;color:var(--muted)">Full patent drafting across 157 countries</div></div>
-        </div>
-        <div style="display:flex;align-items:flex-start;gap:10px">
-          <div style="width:22px;height:22px;border-radius:50%;background:rgba(0,200,255,.12);border:1px solid rgba(0,200,255,.2);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:11px">✓</div>
-          <div><div style="font-size:13px;font-weight:600;color:var(--text);margin-bottom:2px">NIH & EU Horizon Grant Applications</div><div style="font-size:12px;color:var(--muted)">R&D intelligence and manuscript writing</div></div>
-        </div>
-        <div style="display:flex;align-items:flex-start;gap:10px">
-          <div style="width:22px;height:22px;border-radius:50%;background:rgba(0,200,255,.12);border:1px solid rgba(0,200,255,.2);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:11px">✓</div>
-          <div><div style="font-size:13px;font-weight:600;color:var(--text);margin-bottom:2px">FDA, EMA, MHRA, NAFDAC & ARIPO</div><div style="font-size:12px;color:var(--muted)">Multi-jurisdiction regulatory submissions</div></div>
-        </div>
-      </div>
-
-      <!-- Trust badges -->
-      <div style="display:flex;gap:8px;flex-wrap:wrap">
-        <span style="font-family:var(--mono);font-size:8.5px;padding:4px 10px;border-radius:12px;border:1px solid rgba(0,200,255,.15);color:var(--muted)">21 CFR Part 11</span>
-        <span style="font-family:var(--mono);font-size:8.5px;padding:4px 10px;border-radius:12px;border:1px solid rgba(0,200,255,.15);color:var(--muted)">ICH E6 GCP</span>
-        <span style="font-family:var(--mono);font-size:8.5px;padding:4px 10px;border-radius:12px;border:1px solid rgba(0,200,255,.15);color:var(--muted)">ISO 13485</span>
-        <span style="font-family:var(--mono);font-size:8.5px;padding:4px 10px;border-radius:12px;border:1px solid rgba(0,200,255,.15);color:var(--muted)">GLP/GCP</span>
-        <span style="font-family:var(--mono);font-size:8.5px;padding:4px 10px;border-radius:12px;border:1px solid rgba(0,200,255,.15);color:var(--muted)">eCTD</span>
-        <span style="font-family:var(--mono);font-size:8.5px;padding:4px 10px;border-radius:12px;border:1px solid rgba(0,200,255,.15);color:var(--muted)">HIPAA Ready</span>
-      </div>
+  <aside class="nx-brand" id="authHighlights">
+    <img class="nx-logo" src="assets/corverxis-logo-wide.png" alt="Corverxis Technologies, AI Engineering and Consulting" width="1320" height="380">
+    <div class="nx-brand-body">
+      <p class="nx-kicker">NexGenLife · AI Document Studio</p>
+      <h1>Regulatory documents,<br><em>ready in seconds.</em></h1>
+      <p class="nx-lead">One workspace for life-science teams filing with FDA, EMA, MHRA, NAFDAC and more.</p>
+      <ul class="nx-feats"><li><i><svg class="nx-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg></i><div><b>Device &amp; drug submissions</b><span>510(k), NDA, BLA and IND, eCTD-structured</span></div></li><li><i><svg class="nx-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg></i><div><b>Clinical documentation</b><span>Protocols, ICF, SAP, CSR and DSMB charters</span></div></li><li><i><svg class="nx-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg></i><div><b>Quality management</b><span>ISO 13485 SOPs, CAPAs and audit responses</span></div></li><li><i><svg class="nx-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg></i><div><b>Patents and grants</b><span>US, PCT, EPO, ARIPO, NIH and EU Horizon</span></div></li></ul>
     </div>
-
-    <!-- RIGHT: Auth box -->
-  <div class="auth-box" style="flex-shrink:0;width:100%;max-width:380px">
-    <!-- Corverxis Logo -->
-    <div style="display:flex;align-items:center;justify-content:center;margin-bottom:20px;padding-bottom:18px;border-bottom:1px solid rgba(0,200,255,.12)">
-      <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjYwIiBoZWlnaHQ9IjcwIiB2aWV3Qm94PSIwIDAgMjYwIDcwIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPgogIDxyZWN0IHdpZHRoPSIyNjAiIGhlaWdodD0iNzAiIHJ4PSIxMiIgZmlsbD0iIzBCMTcyNSIvPgogIDxyZWN0IHg9IjEiIHk9IjEiIHdpZHRoPSIyNTgiIGhlaWdodD0iNjgiIHJ4PSIxMSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJyZ2JhKDAsMjAwLDI1NSwwLjI1KSIgc3Ryb2tlLXdpZHRoPSIxIi8+CiAgPCEtLSBJY29uIC0tPgogIDxjaXJjbGUgY3g9IjM1IiBjeT0iMzUiIHI9IjIyIiBmaWxsPSJyZ2JhKDAsMjAwLDI1NSwwLjEpIiBzdHJva2U9IiMwMEM4RkYiIHN0cm9rZS13aWR0aD0iMS41Ii8+CiAgPHBhdGggZD0iTTI2IDM1IEwzNSAyNSBMNDQgMzUgTDM1IDQ1IFoiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzAwQzhGRiIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgPGNpcmNsZSBjeD0iMzUiIGN5PSIzNSIgcj0iNCIgZmlsbD0iIzAwQzhGRiIvPgogIDwhLS0gVGV4dCAtLT4KICA8dGV4dCB4PSI2NyIgeT0iMzAiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjRkZGRkZGIiBsZXR0ZXItc3BhY2luZz0iLTAuNSI+Q29ydmVyeGlzPC90ZXh0PgogIDx0ZXh0IHg9IjY3IiB5PSI1MiIgZm9udC1mYW1pbHk9Ikdlb3JnaWEsc2VyaWYiIGZvbnQtc2l6ZT0iMTUiIGZpbGw9IiMwMEM4RkYiIGxldHRlci1zcGFjaW5nPSIxLjUiPlRFQ0hOT0xPR0lFUzwvdGV4dD4KPC9zdmc+" alt="Corverxis Technologies" style="display:block;margin:0 auto;border-radius:10px" width="260" height="70"/>
+    <div class="nx-trust"><span>21 CFR Part 11</span><span>ICH E6 GCP</span><span>ISO 13485</span><span>eCTD</span></div>
+  </aside>
+  <main class="nx-auth">
+    <div class="nx-auth-top"><button type="button" class="theme-btn" onclick="toggleTheme()"></button></div>
+    <div class="auth-box">
+      <img class="nx-logo-m" src="assets/corverxis-logo-wide.png" alt="Corverxis Technologies">
+      <h2 class="auth-title">Welcome to NexGen<span>Life</span></h2>
+      <p class="auth-sub">Sign in or create your account to continue.</p>
+      <div id="authError" class="nx-msg err" role="alert" style="display:none"></div>
+      <div id="authSuccess" class="nx-msg ok" role="status" style="display:none"></div>
+      <div class="nx-seg"><button type="button" id="tabSignIn" class="on" onclick="authTab('signin')">Sign in</button><button type="button" id="tabSignUp" onclick="authTab('signup')">Create account</button></div>
+      <form id="formSignIn" style="display:block" onsubmit="authSignIn();return false" novalidate>
+        <label class="nx-field"><span>Email</span><div class="nx-input"><svg class="nx-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3z M3 7l9 7 9-7"/></svg><input id="siEmail" type="email" placeholder="you@company.com" autocomplete="username"></div></label>
+        <label class="nx-field"><span>Password</span><div class="nx-input"><svg class="nx-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11h12v9H6z M9 11V8a3 3 0 0 1 6 0v3"/></svg><input id="siPass" type="password" placeholder="Your password" autocomplete="current-password"></div></label>
+        <div class="nx-right"><button type="button" class="nx-link" onclick="showResetForm()">Forgot password?</button></div>
+        <button type="submit" class="nx-btn">Sign in</button>
+      </form>
+      <form id="formReset" style="display:none" onsubmit="doResetPassword();return false" novalidate>
+        <p class="nx-hint">Enter your account email and we will send you a reset link.</p>
+        <label class="nx-field"><span>Email</span><div class="nx-input"><svg class="nx-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3z M3 7l9 7 9-7"/></svg><input id="resetEmail" type="email" placeholder="you@company.com" ></div></label>
+        <button type="submit" class="nx-btn">Send reset link</button>
+        <div class="nx-center"><button type="button" class="nx-link" onclick="showResetForm(false)">← Back to sign in</button></div>
+      </form>
+      <form id="formSignUp" style="display:none" onsubmit="authSignUp();return false" novalidate>
+        <label class="nx-field"><span>Full name</span><div class="nx-input"><svg class="nx-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M4 20c1-4 4-6 8-6s7 2 8 6"/></svg><input id="suName" type="text" placeholder="Ada Mensah" autocomplete="name"></div></label>
+        <label class="nx-field"><span>Work email</span><div class="nx-input"><svg class="nx-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3z M3 7l9 7 9-7"/></svg><input id="suEmail" type="email" placeholder="you@company.com" autocomplete="email"></div></label>
+        <label class="nx-field"><span>Organisation</span><div class="nx-input"><svg class="nx-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V5l8-2v18 M12 8l8 3v10 M2 21h20 M7 8h2 M7 12h2 M7 16h2"/></svg><input id="suOrg" type="text" placeholder="Company or institution" autocomplete="organization"></div></label>
+        <label class="nx-field"><span>Password</span><div class="nx-input"><svg class="nx-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11h12v9H6z M9 11V8a3 3 0 0 1 6 0v3"/></svg><input id="suPass" type="password" placeholder="Create a password" autocomplete="new-password"></div></label>
+        <p class="nx-hint">At least 8 characters, with one capital letter and one number.</p>
+        <label class="nx-check"><input id="suPrivacyAgree" type="checkbox"><span>I have read and agree to the <a href="#" onclick="openPrivacyModal('privacy');return false;">Privacy Policy</a> and <a href="#" onclick="openPrivacyModal('terms');return false;">Terms of Service</a>.</span></label>
+        <button type="submit" class="nx-btn">Create account</button>
+      </form>
+      <p class="nx-secure"><svg class="nx-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11h12v9H6z M9 11V8a3 3 0 0 1 6 0v3"/></svg> Secured by Corverxis Technologies</p>
     </div>
-    <div class="auth-title" style="margin-top:4px">NexGenLife</div>
-    <div class="auth-sub">AI-powered life sciences platform by Corverxis Technologies.<br>Sign in to access.</div>
-    <div id="authError" style="display:none;background:rgba(255,107,107,.1);border:1px solid rgba(255,107,107,.3);border-radius:6px;padding:8px 12px;font-family:var(--mono);font-size:11px;color:#FF6B6B;margin-bottom:10px"></div>
-    <div id="authSuccess" style="display:none;background:rgba(0,200,255,.1);border:1px solid rgba(0,200,255,.3);border-radius:6px;padding:8px 12px;font-family:var(--mono);font-size:11px;color:var(--accent);margin-bottom:10px"></div>
-    <div style="display:flex;margin-bottom:20px;border:1px solid var(--b2);border-radius:8px;overflow:hidden">
-      <button id="tabSignIn" onclick="authTab('signin')" style="flex:1;padding:9px;font-family:var(--mono);font-size:10px;border:none;cursor:pointer;background:var(--accent);color:#04080E;font-weight:700">Sign In</button>
-      <button id="tabSignUp" onclick="authTab('signup')" style="flex:1;padding:9px;font-family:var(--mono);font-size:10px;border:none;cursor:pointer;background:transparent;color:var(--dim)">Create Account</button>
-    </div>
-    <div id="formSignIn" style="display:block">
-      <input id="siEmail" type="email" placeholder="Email address" style="width:100%;background:var(--panel);border:1px solid var(--b2);border-radius:7px;padding:11px 13px;font-family:var(--mono);font-size:12px;color:var(--text);outline:none;margin-bottom:10px;box-sizing:border-box"/>
-      <input id="siPass" type="password" placeholder="Password" style="width:100%;background:var(--panel);border:1px solid var(--b2);border-radius:7px;padding:11px 13px;font-family:var(--mono);font-size:12px;color:var(--text);outline:none;margin-bottom:14px;box-sizing:border-box"/>
-      <button onclick="authSignIn()" style="width:100%;padding:13px;background:var(--accent);color:#04080E;border:none;border-radius:8px;font-family:var(--mono);font-size:11px;font-weight:700;cursor:pointer">Sign In &#x2192;</button>
-      <div style="text-align:center;margin-top:10px">
-        <span onclick="showResetForm()" style="font-family:var(--mono);font-size:9.5px;color:var(--accent);cursor:pointer;text-decoration:underline;text-underline-offset:3px">Forgot password?</span>
-      </div>
-    </div>
-        <!-- Reset Password Form -->
-    <div id="formReset" style="display:none">
-      <div style="font-family:var(--mono);font-size:9px;color:var(--dim);margin-bottom:14px;line-height:1.7">Enter your account email and we will send you a password reset link.</div>
-      <input id="resetEmail" type="email" placeholder="Your account email" style="width:100%;background:var(--panel);border:1px solid var(--b2);border-radius:7px;padding:11px 13px;font-family:var(--mono);font-size:12px;color:var(--text);outline:none;margin-bottom:14px;box-sizing:border-box"/>
-      <button onclick="doResetPassword()" style="width:100%;padding:13px;background:var(--accent);color:#04080E;border:none;border-radius:8px;font-family:var(--mono);font-size:11px;font-weight:700;cursor:pointer;margin-bottom:10px">Send Reset Link &#x2192;</button>
-      <div style="text-align:center">
-        <span onclick="showResetForm(false)" style="font-family:var(--mono);font-size:9.5px;color:var(--dim);cursor:pointer">&larr; Back to Sign In</span>
-      </div>
-    </div>
-
-    <div id="formSignUp" style="display:none">
-      <input id="suName" type="text" placeholder="Full name" style="width:100%;background:var(--panel);border:1px solid var(--b2);border-radius:7px;padding:11px 13px;font-family:var(--mono);font-size:12px;color:var(--text);outline:none;margin-bottom:10px;box-sizing:border-box"/>
-      <input id="suEmail" type="email" placeholder="Work email" style="width:100%;background:var(--panel);border:1px solid var(--b2);border-radius:7px;padding:11px 13px;font-family:var(--mono);font-size:12px;color:var(--text);outline:none;margin-bottom:10px;box-sizing:border-box"/>
-      <input id="suOrg" type="text" placeholder="Organisation" style="width:100%;background:var(--panel);border:1px solid var(--b2);border-radius:7px;padding:11px 13px;font-family:var(--mono);font-size:12px;color:var(--text);outline:none;margin-bottom:10px;box-sizing:border-box"/>
-      <input id="suPass" type="password" placeholder="Password (min 6 chars)" style="width:100%;background:var(--panel);border:1px solid var(--b2);border-radius:7px;padding:11px 13px;font-family:var(--mono);font-size:12px;color:var(--text);outline:none;margin-bottom:14px;box-sizing:border-box"/>
-      <label style="display:flex;align-items:flex-start;gap:9px;margin-bottom:16px;cursor:pointer;user-select:none">
-        <input id="suPrivacyAgree" type="checkbox" style="margin-top:2px;width:15px;height:15px;accent-color:var(--accent);cursor:pointer;flex-shrink:0"/>
-        <span style="font-size:11px;color:var(--dim);line-height:1.5">
-          I have read and agree to the <a href="#" onclick="openPrivacyModal('privacy');return false;" style="color:var(--accent);text-decoration:underline">Privacy Policy</a> and <a href="#" onclick="openPrivacyModal('terms');return false;" style="color:var(--accent);text-decoration:underline">Terms of Service</a>.
-        </span>
-      </label>
-      <button onclick="authSignUp()" style="width:100%;padding:13px;background:var(--accent);color:#04080E;border:none;border-radius:8px;font-family:var(--mono);font-size:11px;font-weight:700;cursor:pointer">Create Account &#x2192;</button>
-    </div>
-    <div style="margin-top:16px;font-family:var(--mono);font-size:8.5px;color:var(--muted)">Secured by Corverxis Technologies</div>
-  </div><!-- end auth-box -->
-  </div><!-- end two-col wrapper -->
-</div><!-- end auth-wall -->
+  </main>
+</div>
 <!-- ── MFA VERIFY SCREEN (shown after password sign-in if MFA enrolled) ── -->
 <div id="mfaVerifyScreen" style="display:none;position:fixed;inset:0;background:rgba(11,23,37,.98);z-index:9999;align-items:center;justify-content:center;backdrop-filter:blur(16px)">
   <div style="background:#0D1B2E;border:1px solid rgba(0,200,255,.25);border-radius:16px;padding:36px 32px;max-width:360px;width:90%;text-align:center;box-shadow:0 0 60px rgba(0,200,255,.1)">
@@ -2993,8 +2855,17 @@ window._nglCurrentUser = null;
 
 // Supabase SDK fully removed — auth handled by Express backend via _nglApiFetch
 
-function onNglSignedIn(user) {
+async function onNglSignedIn(user) {
   window._nglCurrentUser = user;
+  // Login/refresh responses have no subscription - load the full profile before deciding on the paywall
+  if (!user.subscription) {
+    try {
+      var pr = await _nglApiFetch('/api/users/me','GET');
+      var pd = await pr.json();
+      if (pr.ok && pd.user) { user = pd.user; window._nglCurrentUser = user; }
+    } catch (e) {}
+  }
+  user.paid = !!(user.subscription && user.subscription.status === 'ACTIVE');
   // Backend returns flat user object: { fullName, email, role, subscription: { plan, status } }
   var name = user.fullName || user.email.split('@')[0];
   var sub  = user.subscription || null;
@@ -3349,8 +3220,8 @@ function authTab(tab){
   if(si)si.style.display=isIn?'':'none';
   if(su)su.style.display=isIn?'none':'';
   if(fr)fr.style.display='none';
-  if(ti){ti.style.background=isIn?'var(--accent)':'transparent';ti.style.color=isIn?'#04080E':'var(--dim)';ti.style.fontWeight=isIn?'700':'normal';}
-  if(tu){tu.style.background=isIn?'transparent':'var(--accent)';tu.style.color=isIn?'var(--dim)':'#04080E';tu.style.fontWeight=isIn?'normal':'700';}
+  if(ti)ti.classList.toggle('on',isIn);
+  if(tu)tu.classList.toggle('on',!isIn);
   var err=document.getElementById('authError');if(err)err.style.display='none';
   var ok=document.getElementById('authSuccess');if(ok)ok.style.display='none';
 }
@@ -3388,7 +3259,7 @@ async function authSignUp(){
   var agreed=agreedEl?agreedEl.checked:false;
   if(!name){authMsg('Enter your full name','err');return;}
   if(!email||!email.includes('@')){authMsg('Enter a valid email','err');return;}
-  if(!pass||pass.length<8){authMsg('Password must be at least 8 characters','err');return;}
+  if(!/^(?=.*[A-Z])(?=.*[0-9]).{8,}$/.test(pass)){authMsg('Password needs at least 8 characters, one capital letter and one number.','err');return;}
   if(!agreed){
     authMsg('Please agree to the Privacy Policy and Terms of Service to continue.','err');
     if(agreedEl){agreedEl.parentElement.style.color='#FF8070';agreedEl.focus();setTimeout(function(){if(agreedEl.parentElement)agreedEl.parentElement.style.color='';},2500);}
@@ -3470,19 +3341,10 @@ function agreeAndClosePrivacy() {
 // ──────────────────────────────────────────────────────────────────
 function showResetForm(show){
   var fsi=document.getElementById('formSignIn'),fsu=document.getElementById('formSignUp'),fsr=document.getElementById('formReset');
-  var tsi=document.getElementById('tabSignIn'),tsu=document.getElementById('tabSignUp');
-  if(show===false){
-    if(fsr)fsr.style.display='none';if(fsi)fsi.style.display='block';if(fsu)fsu.style.display='none';
-    if(tsi){tsi.style.background='var(--accent)';tsi.style.color='#04080E';tsi.style.fontWeight='700';}
-    if(tsu){tsu.style.background='transparent';tsu.style.color='var(--dim)';tsu.style.fontWeight='';}
-    authMsg('','');
-  } else {
-    if(fsi)fsi.style.display='none';if(fsu)fsu.style.display='none';if(fsr)fsr.style.display='block';
-    if(tsi){tsi.style.background='transparent';tsi.style.color='var(--dim)';tsi.style.fontWeight='';}
-    if(tsu){tsu.style.background='transparent';tsu.style.color='var(--dim)';tsu.style.fontWeight='';}
-    var rf=document.getElementById('resetEmail');if(rf)rf.value='';
-    authMsg('','');
-  }
+  if(show===false){authTab('signin');return;}
+  fsi.style.display='none';fsu.style.display='none';fsr.style.display='block';
+  document.getElementById('tabSignIn').classList.remove('on');
+  var a=document.getElementById('siEmail'),r=document.getElementById('resetEmail');if(a&&r&&a.value)r.value=a.value;
 }
 async function doResetPassword(){
   var email=(document.getElementById('resetEmail')||{}).value.trim()||'';
@@ -3915,21 +3777,18 @@ document.addEventListener('DOMContentLoaded', function() {
 </div>
 
 <script>
-/* Theme: system preference until the user chooses; persisted; synced across tabs */
-var NGL_MOON='M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z';
-var NGL_SWITCH='<span class="theme-switch" aria-hidden="true"><svg class="ts-ic ts-sun" viewBox="0 0 24 24"><path d="M12 3v2 M12 19v2 M3 12h2 M19 12h2 M5.6 5.6l1.4 1.4 M17 17l1.4 1.4 M5.6 18.4L7 17 M17 7l1.4-1.4 M12 8a4 4 0 1 0 0 8a4 4 0 1 0 0-8z"/></svg><svg class="ts-ic ts-moon" viewBox="0 0 24 24"><path d="'+NGL_MOON+'"/></svg><span class="ts-knob"></span></span>';
+/* Theme: brand light by default; the choice is remembered and synced across tabs */
+var NGL_SWITCH='<span class="theme-switch" aria-hidden="true"><svg class="ts-ic ts-sun" viewBox="0 0 24 24"><path d="M12 3v2 M12 19v2 M3 12h2 M19 12h2 M5.6 5.6l1.4 1.4 M17 17l1.4 1.4 M5.6 18.4L7 17 M17 7l1.4-1.4 M12 8a4 4 0 1 0 0 8a4 4 0 1 0 0-8z"/></svg><svg class="ts-ic ts-moon" viewBox="0 0 24 24"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg><span class="ts-knob"></span></span>';
 function nglTheme(){return document.documentElement.getAttribute('data-theme')==='light'?'light':'dark';}
 function setTheme(t,persist){
   if(t==='light')document.documentElement.setAttribute('data-theme','light');else document.documentElement.removeAttribute('data-theme');
   if(persist!==false){try{localStorage.setItem('ngl_theme',t);}catch(e){}}
-  var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='light'?'#F4F7FC':'#070B14');
-  var b=document.getElementById('themeBtn');
-  if(b){var l=t==='light'?'Switch to dark mode':'Switch to light mode';b.innerHTML=NGL_SWITCH;b.title=l;b.setAttribute('aria-label',l);b.setAttribute('role','switch');b.setAttribute('aria-checked',t==='dark'?'true':'false');}
+  var l=t==='light'?'Switch to dark mode':'Switch to light mode';
+  document.querySelectorAll('.theme-btn').forEach(function(b){if(!b.firstChild)b.innerHTML=NGL_SWITCH;b.title=l;b.setAttribute('aria-label',l);b.setAttribute('role','switch');b.setAttribute('aria-checked',t==='dark'?'true':'false');});
 }
 function toggleTheme(){setTheme(nglTheme()==='light'?'dark':'light');}
-document.addEventListener('DOMContentLoaded',function(){setTheme(nglTheme(),false);});
-try{var _mq=matchMedia('(prefers-color-scheme: light)');(_mq.addEventListener?_mq.addEventListener.bind(_mq,'change'):_mq.addListener.bind(_mq))(function(e){var s=null;try{s=localStorage.getItem('ngl_theme');}catch(x){}if(!s)setTheme(e.matches?'light':'dark',false);});
-window.addEventListener('storage',function(e){if(e.key==='ngl_theme'&&e.newValue)setTheme(e.newValue,false);});}catch(e){}
+setTheme(nglTheme(),false);
+window.addEventListener('storage',function(e){if(e.key==='ngl_theme'&&e.newValue)setTheme(e.newValue,false);});
 </script>
 </body>
 </html>
