@@ -11,7 +11,7 @@ const client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
 // Starter plan limit
 const PLAN_LIMITS = { STARTER: 10, PROFESSIONAL: Infinity, ENTERPRISE: Infinity };
 
-async function generate(userId, { documentType, jurisdiction, product, indication, context, repository }) {
+async function generate(userId, { documentType, jurisdiction, product, indication, context, repository }, { isAdmin = false } = {}) {
   // Check subscription doc limit
   const sub = await prisma.subscription.findUnique({ where: { userId } });
   if (!sub) throw new AppError('No active subscription found.', 403);
@@ -31,12 +31,14 @@ async function generate(userId, { documentType, jurisdiction, product, indicatio
   }
 
   // Read the repository first: if it cannot be read, fail rather than draft without it.
-  const repo = repository ? await github.readRepo(userId, repository) : null;
+  // Size the repository extract to the model: window minus the reply and the instructions, at ~3 characters a token.
+  const repoChars = Math.max(6000, (pro.CONTEXT_TOKENS - 4800) * 3 - (context || "").length);
+  const repo = repository ? await github.readRepo(userId, repository, repoChars) : null;
   // The stored prompt names the source files but never keeps their contents.
   const storedPrompt = buildPrompt({ documentType, jurisdiction, product, indication, context })
     + (repo ? `\n\n[Repository: ${repo.fullName}@${repo.sha}; ${repo.files.length} files]` : '');
   const prompt = buildPrompt({ documentType, jurisdiction, product, indication, context, repo });
-  const maxTokens = repo ? 8192 : 4096;
+  const maxTokens = repo ? 3500 : 4096;
   const startMs = Date.now();
 
   // Create doc record
@@ -44,6 +46,7 @@ async function generate(userId, { documentType, jurisdiction, product, indicatio
     data: { userId, title: `${documentType} — ${jurisdiction}`, documentType, jurisdiction, product, indication, promptUsed: storedPrompt, status: 'GENERATING' },
   });
 
+  const failures = [];
   try {
     // Primary engine: NexGen Pro API. Falls back to Anthropic if Pro is unset/unavailable.
     let content = '', outTokens, modelUsed;
@@ -52,8 +55,11 @@ async function generate(userId, { documentType, jurisdiction, product, indicatio
         const r = await pro.complete({ prompt, maxTokens });
         content = r.content; outTokens = r.outputTokens; modelUsed = r.model;
       } catch (e) {
-        logger.warn(`NexGen Pro unavailable (${e.code || 'error'}), falling back to Anthropic`);
+        failures.push(`NexGen Pro: ${e.detail || e.code || 'error'}`);
+        logger.warn(`NexGen Pro unavailable (${e.detail || e.code || 'error'}), falling back to Anthropic`);
       }
+    } else {
+      failures.push('NexGen Pro: NEXGEN_API_KEY is not set');
     }
     if (!content) {
       const message = await client.messages.create({
@@ -79,7 +85,9 @@ async function generate(userId, { documentType, jurisdiction, product, indicatio
       source: repo && { repository: repo.fullName, commit: repo.sha, files: repo.files.length } };
   } catch (err) {
     await prisma.document.update({ where: { id: doc.id }, data: { status: 'FAILED' } });
-    logger.error('Document generation failed:', err.message);
+    failures.push(`Anthropic fallback: ${err.status ? `HTTP ${err.status}` : 'no reply'}`);
+    logger.error(`Document generation failed: ${failures.join(' | ')}`);
+    if (isAdmin) throw new AppError(`Document generation failed. Admin detail: ${failures.join(' | ')}`, 503);
     // Never expose API credit/billing details
     if (err.message?.toLowerCase().includes('credit') || err.message?.toLowerCase().includes('billing')) {
       throw new AppError('Document generation is temporarily unavailable. Please try again shortly or contact support@corverxis.com.', 503);

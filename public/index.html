@@ -1946,7 +1946,7 @@ async function ldpGenerate() {
       + '<div class="ldp-meta-item"><div class="ldp-meta-lbl">Product</div><div class="ldp-meta-val">' + product.replace(/&/g,'&amp;').replace(/</g,'&lt;') + '</div></div>'
       + '<div class="ldp-meta-item"><div class="ldp-meta-lbl">Jurisdiction</div><div class="ldp-meta-val">' + jurisdiction.split(' ')[0] + '</div></div>'
       + '<div class="ldp-meta-item"><div class="ldp-meta-lbl">Generated</div><div class="ldp-meta-val">' + new Date().toLocaleString() + '</div></div>'
-      + '<div class="ldp-meta-item"><div class="ldp-meta-lbl">Model</div><div class="ldp-meta-val">NexGen Pro</div></div>';
+      + '<div class="ldp-meta-item"><div class="ldp-meta-lbl">Model</div><div class="ldp-meta-val" id="ldpModelVal">…</div></div>';
 
     var contentEl = document.getElementById('ldpDocContent');
     if (contentEl) contentEl.innerHTML = '<span class="ldp-cursor"></span>';
@@ -1968,7 +1968,7 @@ async function ldpGenerate() {
         }
       } else if (resp.status === 429) {
         errMsg = data.error || 'Too many requests right now — please wait a moment and try again.';
-      } else if (rawMsg.includes('credit') || rawMsg.includes('billing') || rawMsg.includes('insufficient')) {
+      } else if (!rawMsg.includes('admin detail') && (rawMsg.includes('credit') || rawMsg.includes('billing') || rawMsg.includes('insufficient'))) {
         errMsg = 'Document generation is temporarily unavailable. Please try again shortly, or contact support@corverxis.com if this continues.';
       } else {
         errMsg = data.error || 'Document generation failed. Please try again.';
@@ -1977,6 +1977,8 @@ async function ldpGenerate() {
     }
 
     _ldpContent = data.document.content || '';
+    var modelEl = document.getElementById('ldpModelVal');
+    if (modelEl) modelEl.textContent = /claude/i.test(data.document.modelUsed || '') ? 'Claude (fallback)' : 'NexGen Pro';
     var src = data.document.source;
     if (src && metaEl) {
       var item = document.createElement('div'); item.className = 'ldp-meta-item';

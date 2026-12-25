@@ -118,7 +118,9 @@ function redact(text) {
 }
 
 /** Reads the most relevant files of a repository at its current default-branch commit. */
-async function readRepo(userId, fullName) {
+async function readRepo(userId, fullName, maxChars = MAX_TOTAL_CHARS) {
+  const totalLimit = Math.min(maxChars, MAX_TOTAL_CHARS);
+  const fileLimit = Math.min(MAX_FILE_CHARS, Math.max(1500, Math.floor(totalLimit / 6)));
   const token = await tokenFor(userId);
   const [owner, name] = String(fullName).split('/');
   const base = `/repos/${encodeURIComponent(owner)}/${encodeURIComponent(name)}`;
@@ -134,12 +136,12 @@ async function readRepo(userId, fullName) {
 
   const files = [];
   let total = 0;
-  for (let i = 0; i < chosen.length && total < MAX_TOTAL_CHARS; i++) {
+  for (let i = 0; i < chosen.length && totalLimit - total > 300; i++) {
     const raw = Buffer.from(blobs[i].content || '', 'base64').toString('utf8');
     if (raw.includes('\u0000')) continue;
     const clean = redact(raw);
-    const text = clean.slice(0, Math.min(MAX_FILE_CHARS, MAX_TOTAL_CHARS - total));
-    total += text.length;
+    const text = clean.slice(0, Math.min(fileLimit, totalLimit - total));
+    total += text.length + chosen[i].path.length + 40;
     files.push({ path: chosen[i].path, text, truncated: text.length < clean.length });
   }
   if (!files.length) throw new AppError('No readable source or documentation files were found in that repository.', 400);
