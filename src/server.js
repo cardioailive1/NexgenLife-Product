@@ -39,11 +39,13 @@ app.use(helmet({
     directives: {
       defaultSrc: ["'self'"],
       scriptSrc: ["'self'", "'unsafe-inline'", "https://cdn.jsdelivr.net", "https://cdnjs.cloudflare.com", "https://js.stripe.com"],
-      styleSrc: ["'self'", "'unsafe-inline'"],
+      // The SPA uses inline onclick/oninput handlers; Helmet's default 'script-src-attr none' would block every button.
+      scriptSrcAttr: ["'unsafe-inline'"],
+      styleSrc: ["'self'", "'unsafe-inline'", "https://fonts.googleapis.com"],
       imgSrc: ["'self'", "data:", "https:"],
-      connectSrc: ["'self'", "https://*.supabase.co", "https://api.anthropic.com", "https://api.stripe.com", "https://formspree.io"],
+      connectSrc: ["'self'", "https://nexgenlife.onrender.com", "https://nesgenlife.studio", "https://api.stripe.com"],
       frameSrc: ["'self'", "https://js.stripe.com", "https://hooks.stripe.com"],
-      fontSrc: ["'self'", "https:", "data:"],
+      fontSrc: ["'self'", "https://fonts.gstatic.com", "https:", "data:"],
     },
   },
   hsts: { maxAge: 31536000, includeSubDomains: true, preload: true },
