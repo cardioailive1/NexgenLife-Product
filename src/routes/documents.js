@@ -25,7 +25,7 @@ router.post('/generate',
   validate,
   async (req, res, next) => {
     try {
-      const doc = await documentService.generate(req.user.id, req.body);
+      const doc = await documentService.generate(req.user.id, req.body, { isAdmin: req.user.role === 'ADMIN' });
       await auditLog({ action: 'DOCUMENT_GENERATED', userId: req.user.id, req, resourceId: doc.id, metadata: { documentType: req.body.documentType, jurisdiction: req.body.jurisdiction, repository: req.body.repository } });
       res.status(201).json({ success: true, document: doc });
     } catch (err) { next(err); }
