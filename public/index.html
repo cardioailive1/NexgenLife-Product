@@ -7,6 +7,7 @@
 <meta name="description" content="AI-powered life sciences platform for medical devices, FDA submissions, drug development, clinical trials, and quality management."/>
 <script>try{var _t=localStorage.getItem('ngl_theme');if(!_t&&window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches)_t='light';if(_t==='light')document.documentElement.setAttribute('data-theme','light');}catch(e){}</script>
 <meta name="theme-color" content="#070B14">
+<link rel="icon" href="assets/corverxis-logo.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -517,6 +518,11 @@ button[class*="solid"],.btn-primary,.btn-solid{background:var(--grad)!important;
 [data-theme="light"] .live-demo-panel,[data-theme="light"] .ldp-body{background:var(--surface)!important;color:var(--text)}
 [data-theme="light"] [style*="color:#fff"],[data-theme="light"] [style*="color:white"]{color:var(--text)!important}
 
+/* Corverxis logo */
+.corv-logo{display:inline-block;margin-bottom:22px;border-radius:16px;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--b);line-height:0}
+.corv-logo img{display:block;width:220px;height:auto}
+.corv-logo-foot{height:32px;width:auto;border-radius:8px;border:1px solid var(--b)}
+@media (max-width:600px){.corv-logo img{width:170px}}
 /* contrast fixes */
 .auth-title{color:var(--text)!important}
 .hbtn.primary,.price-cta.prim{background:var(--grad)!important;color:#fff!important;box-shadow:var(--glow)}
@@ -564,6 +570,7 @@ button[class*="solid"],.btn-primary,.btn-solid{background:var(--grad)!important;
     <div class="hero-orb hero-orb-2"></div>
     <div class="hero-orb hero-orb-3"></div>
   </div>
+  <a class="corv-logo corv-logo-hero" href="https://corverxis.com" target="_blank" rel="noopener"><img src="assets/corverxis-logo.jpg" alt="Corverxis Technologies — AI Engineering &amp; Consulting" width="220" height="110" loading="eager"></a>
   <div class="hero-badge"><div class="hero-badge-dot"></div>Corverxis Technologies · Life Sciences AI</div>
   <h1>Accelerate Life Sciences<br>with <em>Intelligent AI</em></h1>
   <p class="hero-sub">NexGenLife streamlines every stage of the life sciences journey — from medical device documentation and FDA submissions to drug development, clinical trials, and market launch. Powered by NexGen Ultra.</p>
@@ -1103,7 +1110,7 @@ button[class*="solid"],.btn-primary,.btn-solid{background:var(--grad)!important;
 <!-- FOOTER -->
 <footer>
   <div style="display:flex;align-items:center;gap:8px">
-    <span style="font-size:16px">🧬</span>
+    <img class="corv-logo-foot" src="assets/corverxis-logo.jpg" alt="Corverxis Technologies" width="64" height="32" loading="lazy">
     <span>NexGenLife · Corverxis Technologies Ltd · Accra, Ghana</span>
   </div>
   <div style="display:flex;gap:18px;flex-wrap:wrap">
