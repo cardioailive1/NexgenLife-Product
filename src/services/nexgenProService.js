@@ -11,10 +11,10 @@ const TIMEOUT_MS = parseInt(process.env.NEXGEN_TIMEOUT_MS || '240000', 10);
 // Base address only: drop trailing slash and any /console or /v1... path pasted from the Console.
 // Context window of the model behind the Console (its NEXGEN_CONTEXT_TOKENS, default 8192).
 const CONTEXT_TOKENS = parseInt(process.env.NEXGEN_CONTEXT_TOKENS || '8192', 10);
-const DEFAULT_URL = 'https://nexgenfrontierlab.com';
+const DEFAULT_URL = 'https://www.nexgenaiconsole.com';
 
-const baseUrl = () => (process.env.NEXGEN_API_URL || DEFAULT_URL)
-  .trim().replace(/\/+$/, '').replace(/(\/console.*|\/v1.*)$/i, '').replace(/\/+$/, '');
+const baseUrl = () => (process.env.NEXGEN_API_URL || process.env.NEXGEN_BASE_URL || DEFAULT_URL)
+  .trim().replace(/[\/\\]+$/, '').replace(/(\/console.*|\/v1.*)$/i, '').replace(/\/+$/, '');
 const apiKey = () => (process.env.NEXGEN_API_KEY || '').trim().replace(/^["']|["']$/g, '').replace(/^Bearer\s+/i, '');
 const isConfigured = () => Boolean(apiKey());
 const host = () => { try { return new URL(baseUrl()).host; } catch { return 'invalid NEXGEN_API_URL'; } };
