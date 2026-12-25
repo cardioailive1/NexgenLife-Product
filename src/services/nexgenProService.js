@@ -4,7 +4,8 @@
 // The key is read ONLY from process.env.NEXGEN_API_KEY — never hard-coded or logged.
 const { logger } = require('../config/logger');
 
-const MODEL = process.env.NEXGEN_MODEL || 'nexgen-pro-v1';
+// Optional. Left unset, the Console picks the model that the key's plan includes.
+const MODEL = (process.env.NEXGEN_MODEL || '').trim();
 const TIMEOUT_MS = parseInt(process.env.NEXGEN_TIMEOUT_MS || '240000', 10);
 
 // Base address only: drop trailing slash and any /console or /v1... path pasted from the Console.
@@ -37,7 +38,7 @@ class NexGenError extends Error {
 async function complete({ system, prompt, maxTokens = 4096, temperature = 0.2 }) {
   if (!isConfigured()) throw new NexGenError('NEXGEN_API_KEY is not set', { code: 'not_configured' });
 
-  const body = { model: MODEL, messages: [{ role: 'user', content: prompt }], max_tokens: maxTokens, temperature };
+  const body = { ...(MODEL && { model: MODEL }), messages: [{ role: 'user', content: prompt }], max_tokens: maxTokens, temperature };
   if (system) body.system = system;
 
   let resp;
@@ -73,7 +74,7 @@ async function complete({ system, prompt, maxTokens = 4096, temperature = 0.2 })
     content,
     inputTokens: u.input_tokens ?? u.prompt_tokens ?? 0,
     outputTokens: u.output_tokens ?? u.completion_tokens ?? 0,
-    model: data.model || MODEL,
+    model: data.model || MODEL || 'nexgen',
   };
 }
 

@@ -1978,7 +1978,7 @@ async function ldpGenerate() {
 
     _ldpContent = data.document.content || '';
     var modelEl = document.getElementById('ldpModelVal');
-    if (modelEl) modelEl.textContent = /claude/i.test(data.document.modelUsed || '') ? 'Claude (fallback)' : 'NexGen Pro';
+    if (modelEl) modelEl.textContent = /claude/i.test(data.document.modelUsed || '') ? 'Claude (fallback)' : (data.document.modelUsed || 'NexGen');
     var src = data.document.source;
     if (src && metaEl) {
       var item = document.createElement('div'); item.className = 'ldp-meta-item';

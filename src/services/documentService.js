@@ -55,11 +55,11 @@ async function generate(userId, { documentType, jurisdiction, product, indicatio
         const r = await pro.complete({ prompt, maxTokens });
         content = r.content; outTokens = r.outputTokens; modelUsed = r.model;
       } catch (e) {
-        failures.push(`NexGen Pro: ${e.detail || e.code || 'error'}`);
+        failures.push(`NexGen: ${e.detail || e.code || 'error'}`);
         logger.warn(`NexGen Pro unavailable (${e.detail || e.code || 'error'}), falling back to Anthropic`);
       }
     } else {
-      failures.push('NexGen Pro: NEXGEN_API_KEY is not set');
+      failures.push('NexGen: NEXGEN_API_KEY is not set');
     }
     if (!content) {
       const message = await client.messages.create({
