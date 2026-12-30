@@ -643,7 +643,7 @@ html,body{overflow-x:hidden}
   <h1>Accelerate Life Sciences<br>with <em>Intelligent AI</em></h1>
   <p class="hero-sub">NexGenLife streamlines every stage of the life sciences journey — from medical device documentation and FDA submissions to drug development, clinical trials, and market launch. Powered by NexGen Ultra.</p>
   <div class="hero-btns">
-    <button class="hbtn primary" onclick="openLiveDemo()">Start Free Trial →</button>
+    <button class="hbtn primary" onclick="openLiveDemo()">Get Started →</button>
     <button class="hbtn ghost" onclick="openModal('demoModal')">📞 Book a Demo</button>
     <button class="hbtn ghost" onclick="scrollTo('modules')">Explore Modules ↓</button>
   </div>
@@ -1110,7 +1110,7 @@ html,body{overflow-x:hidden}
 
     <div class="price-card">
       <div class="price-tier">Starter</div>
-      <div class="price-val">$99<sub>/month</sub></div>
+      <div class="price-val">$299<sub>/month</sub></div>
       <div class="price-desc">For early-stage biotechs and individual regulatory consultants.</div>
       <ul class="price-features">
         <li>3 active programmes</li>
@@ -1122,7 +1122,7 @@ html,body{overflow-x:hidden}
         <li class="off">Multi-jurisdiction parallel submissions</li>
         <li class="off">Dedicated regulatory specialist</li>
       </ul>
-      <button class="price-cta sec" onclick="window.open('https://buy.stripe.com/28E5kDdFo9PD6iT1B01oI0a','_blank')">Start Free Trial →</button>
+      <button class="price-cta sec" onclick="paywallCheckout('starter')">Get Started →</button>
     </div>
 
     <div class="price-card featured">
@@ -2630,10 +2630,11 @@ async function submitWaitlist() {
 // STRIPE_LINKS moved to auth script
 
 function openStripeCheckout(tier) {
+  if (tier === 'starter') { paywallCheckout(tier); return; }
   var link = STRIPE_LINKS[tier];
   if (!link || link.includes('REPLACE')) {
     // Not configured yet — show waitlist
-    openWaitlist(tier.charAt(0).toUpperCase() + tier.slice(1), tier === 'starter' ? '$99/mo' : tier === 'professional' ? '$499/mo' : 'Custom');
+    openWaitlist(tier.charAt(0).toUpperCase() + tier.slice(1), tier === 'starter' ? '$299/mo' : tier === 'professional' ? '$499/mo' : 'Custom');
     toast('Payments coming soon — join the waitlist for early access', 'ok');
     return;
   }
@@ -2919,7 +2920,7 @@ openLiveDemo = function() {
 var NGL_FREE_LIMIT = 0; // no free trial — paid plans only
 var _nglHandlingSignup = false; // guard: prevents onAuthStateChange from overriding signup flow
 var STRIPE_LINKS = {
-  starter:      'https://buy.stripe.com/28E5kDdFo9PD6iT1B01oI0a',
+  starter:      '',
   professional: 'https://buy.stripe.com/9B68wP30K2nbgXx2F41oI0b',
   enterprise:   'mailto:support@corverxis.com?subject=NexGenLife%20Enterprise%20Inquiry&body=Hi%20NexGenLife%20team%2C%0A%0AI%27m%20interested%20in%20the%20Enterprise%20plan.%20Please%20get%20in%20touch%20to%20discuss%20pricing%20and%20setup.%0A%0AOrganisation%3A%20%0AUse%20case%3A%20',
 };
@@ -3456,10 +3457,11 @@ async function doUpdatePassword(){
     setTimeout(function(){authTab('signin');},2000);
   } catch(e){ authMsg('Connection error — please try again.','err'); }
 }
-var STRIPE_LINKS={starter:'https://buy.stripe.com/28E5kDdFo9PD6iT1B01oI0a',professional:'https://buy.stripe.com/9B68wP30K2nbgXx2F41oI0b',enterprise:'mailto:support@corverxis.com?subject=NexGenLife%20Enterprise%20Inquiry&body=Hi%20NexGenLife%20team%2C%0A%0AI%27m%20interested%20in%20the%20Enterprise%20plan.%20Please%20get%20in%20touch%20to%20discuss%20pricing%20and%20setup.%0A%0AOrganisation%3A%20%0AUse%20case%3A%20'};
+var STRIPE_LINKS={starter:'',professional:'https://buy.stripe.com/9B68wP30K2nbgXx2F41oI0b',enterprise:'mailto:support@corverxis.com?subject=NexGenLife%20Enterprise%20Inquiry&body=Hi%20NexGenLife%20team%2C%0A%0AI%27m%20interested%20in%20the%20Enterprise%20plan.%20Please%20get%20in%20touch%20to%20discuss%20pricing%20and%20setup.%0A%0AOrganisation%3A%20%0AUse%20case%3A%20'};
 function openWaitlist(tierLabel,priceStr,tier){
+  if (!STRIPE_LINKS[tier]) { paywallCheckout('starter'); return; }
   localStorage.setItem('ngl_pending_plan',tier);
-  window.open(STRIPE_LINKS[tier]||STRIPE_LINKS.starter,'_blank');
+  window.open(STRIPE_LINKS[tier],'_blank');
 }
 
 // Called directly from the paywall plan buttons (Starter / Professional / Enterprise)
@@ -3700,7 +3702,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
     <!-- Dynamic message: trial exhausted vs upgrade prompt -->
     <div id="paywallTrialMsg" style="display:none;background:rgba(255,107,91,.08);border:1px solid rgba(255,107,91,.25);border-radius:10px;padding:12px 20px;margin-bottom:18px;font-size:13px;color:#FF8070;font-family:var(--mono);letter-spacing:.3px">
-      🚫 You've used all <strong>5 free documents</strong>. Choose a plan to keep generating.
+      Choose a plan to start generating.
     </div>
 
     <div style="font-size:24px;font-weight:800;color:var(--text);letter-spacing:-.5px;margin-bottom:10px">Choose Your Plan to Continue</div>
@@ -3710,7 +3712,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
     <!-- Trial countdown bar -->
     <div id="paywallCountdownBar" style="display:none;margin-bottom:24px">
-      <div style="font-family:var(--mono);font-size:8.5px;color:var(--muted);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:8px">Free Trial Usage</div>
+      <div style="font-family:var(--mono);font-size:8.5px;color:var(--muted);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:8px">Document Usage</div>
       <div style="display:flex;align-items:center;gap:8px;justify-content:center;margin-bottom:6px">
         <div id="paywallDots" style="display:flex;gap:6px"></div>
       </div>
@@ -3723,7 +3725,7 @@ document.addEventListener('DOMContentLoaded', function() {
       <!-- Starter -->
       <div style="background:#0F2035;border:1px solid rgba(0,200,255,.15);border-radius:12px;padding:22px;text-align:center;transition:border-color .15s;cursor:pointer" onmouseover="this.style.borderColor='rgba(0,200,255,.4)'" onmouseout="this.style.borderColor='rgba(0,200,255,.15)'">
         <div style="font-family:var(--mono);font-size:9px;color:var(--muted);letter-spacing:2px;text-transform:uppercase;margin-bottom:8px">Starter</div>
-        <div style="font-size:28px;font-weight:800;color:var(--accent);letter-spacing:-1px;margin-bottom:4px">$99</div>
+        <div style="font-size:28px;font-weight:800;color:var(--accent);letter-spacing:-1px;margin-bottom:4px">$299</div>
         <div style="font-family:var(--mono);font-size:9px;color:var(--muted);margin-bottom:16px">/month</div>
         <div style="font-size:12px;color:var(--dim);margin-bottom:16px;line-height:1.6">3 programmes · 10 docs/mo · All 8 modules</div>
         <button onclick="paywallCheckout('starter')" style="width:100%;padding:10px;background:var(--accent);color:#04080E;border:none;border-radius:7px;font-family:var(--mono);font-size:9.5px;font-weight:700;cursor:pointer;letter-spacing:.5px">Get Started →</button>
