@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>NexGenLife: regulatory drafting for life sciences</title>
-<meta name="description" content="Draft regulatory documents for life sciences from your product details and GitHub repository. Plans from $99 a month.">
+<meta name="description" content="Draft regulatory documents for life sciences from your product details and GitHub repository. Plans from $299 a month.">
 <style>
 :root{--navy:#021830;--cyan:#02D3FC;--bg:#F4FAFE;--card:#fff;--text:#021830;--muted:#46617A;--line:#D5E6F2;--link:#05708F}
 [data-theme="dark"]{--bg:#04223F;--card:#0A2D4F;--text:#F2F9FF;--muted:#A9C3DA;--line:#1B4670;--link:#5CE1FF}
@@ -91,7 +91,7 @@ footer{border-top:1px solid var(--line);padding:26px 0;font-size:13.5px;color:va
   <p class="sub">Paid plans, billed monthly in US dollars. Cancel at any time; cancellation takes effect at the end of the billing period.</p>
   <div class="grid">
     <div class="card price"><h3>Starter</h3><p>Early-stage biotechs and individual consultants</p>
-      <div class="amt">$99<small> / month</small></div>
+      <div class="amt">$299<small> / month</small></div>
       <ul><li>10 document drafts per month</li><li>All document types and regulators</li><li>GitHub repository connection</li><li>Email support</li></ul>
       <a class="btn alt" href="#signup" data-plan="starter">Choose Starter</a></div>
     <div class="card price top"><h3>Professional</h3><p>Teams running several programmes</p>
@@ -109,7 +109,7 @@ footer{border-top:1px solid var(--line);padding:26px 0;font-size:13.5px;color:va
   <form class="card" id="form" novalidate>
     <h2 id="heading">Create your account</h2>
     <p class="sub">Then pay securely on Stripe to start drafting.</p>
-    <label>Plan<select id="plan"><option value="starter">Starter, $99 / month</option><option value="professional" selected>Professional, $499 / month</option></select></label>
+    <label>Plan<select id="plan"><option value="starter">Starter, $299 / month</option><option value="professional" selected>Professional, $499 / month</option></select></label>
     <div id="fields">
       <label>Full name<input id="name" autocomplete="name" maxlength="100"></label>
       <label>Work email<input id="email" type="email" autocomplete="email"></label>
@@ -136,6 +136,7 @@ footer{border-top:1px solid var(--line);padding:26px 0;font-size:13.5px;color:va
   $('theme').onclick = function(){ var t = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'; theme(t); store.set('ngl_theme', t); };
   document.querySelectorAll('[data-plan]').forEach(function(a){ a.addEventListener('click', function(){ $('plan').value = a.dataset.plan; }); });
 
+  if (new URLSearchParams(location.search).get('plan') === 'starter') $('plan').value = 'starter';
   var token = store.get('ngl_access_token'), signedIn = false;
   function say(text, err){ $('msg').textContent = text; $('msg').className = err ? 'err' : ''; }
   function call(path, body){

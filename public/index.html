@@ -1110,7 +1110,7 @@ html,body{overflow-x:hidden}
 
     <div class="price-card">
       <div class="price-tier">Starter</div>
-      <div class="price-val">$99<sub>/month</sub></div>
+      <div class="price-val">$299<sub>/month</sub></div>
       <div class="price-desc">For early-stage biotechs and individual regulatory consultants.</div>
       <ul class="price-features">
         <li>3 active programmes</li>
@@ -1122,7 +1122,7 @@ html,body{overflow-x:hidden}
         <li class="off">Multi-jurisdiction parallel submissions</li>
         <li class="off">Dedicated regulatory specialist</li>
       </ul>
-      <button class="price-cta sec" onclick="window.open('https://buy.stripe.com/28E5kDdFo9PD6iT1B01oI0a','_blank')">Start Free Trial →</button>
+      <button class="price-cta sec" onclick="window.location.href='/marketing?plan=starter#signup'">Get Started →</button>
     </div>
 
     <div class="price-card featured">
@@ -2633,7 +2633,7 @@ function openStripeCheckout(tier) {
   var link = STRIPE_LINKS[tier];
   if (!link || link.includes('REPLACE')) {
     // Not configured yet — show waitlist
-    openWaitlist(tier.charAt(0).toUpperCase() + tier.slice(1), tier === 'starter' ? '$99/mo' : tier === 'professional' ? '$499/mo' : 'Custom');
+    openWaitlist(tier.charAt(0).toUpperCase() + tier.slice(1), tier === 'starter' ? '$299/mo' : tier === 'professional' ? '$499/mo' : 'Custom');
     toast('Payments coming soon — join the waitlist for early access', 'ok');
     return;
   }
@@ -2919,7 +2919,7 @@ openLiveDemo = function() {
 var NGL_FREE_LIMIT = 0; // no free trial — paid plans only
 var _nglHandlingSignup = false; // guard: prevents onAuthStateChange from overriding signup flow
 var STRIPE_LINKS = {
-  starter:      'https://buy.stripe.com/28E5kDdFo9PD6iT1B01oI0a',
+  starter:      '/marketing?plan=starter#signup',
   professional: 'https://buy.stripe.com/9B68wP30K2nbgXx2F41oI0b',
   enterprise:   'mailto:support@corverxis.com?subject=NexGenLife%20Enterprise%20Inquiry&body=Hi%20NexGenLife%20team%2C%0A%0AI%27m%20interested%20in%20the%20Enterprise%20plan.%20Please%20get%20in%20touch%20to%20discuss%20pricing%20and%20setup.%0A%0AOrganisation%3A%20%0AUse%20case%3A%20',
 };
@@ -3456,7 +3456,7 @@ async function doUpdatePassword(){
     setTimeout(function(){authTab('signin');},2000);
   } catch(e){ authMsg('Connection error — please try again.','err'); }
 }
-var STRIPE_LINKS={starter:'https://buy.stripe.com/28E5kDdFo9PD6iT1B01oI0a',professional:'https://buy.stripe.com/9B68wP30K2nbgXx2F41oI0b',enterprise:'mailto:support@corverxis.com?subject=NexGenLife%20Enterprise%20Inquiry&body=Hi%20NexGenLife%20team%2C%0A%0AI%27m%20interested%20in%20the%20Enterprise%20plan.%20Please%20get%20in%20touch%20to%20discuss%20pricing%20and%20setup.%0A%0AOrganisation%3A%20%0AUse%20case%3A%20'};
+var STRIPE_LINKS={starter:'/marketing?plan=starter#signup',professional:'https://buy.stripe.com/9B68wP30K2nbgXx2F41oI0b',enterprise:'mailto:support@corverxis.com?subject=NexGenLife%20Enterprise%20Inquiry&body=Hi%20NexGenLife%20team%2C%0A%0AI%27m%20interested%20in%20the%20Enterprise%20plan.%20Please%20get%20in%20touch%20to%20discuss%20pricing%20and%20setup.%0A%0AOrganisation%3A%20%0AUse%20case%3A%20'};
 function openWaitlist(tierLabel,priceStr,tier){
   localStorage.setItem('ngl_pending_plan',tier);
   window.open(STRIPE_LINKS[tier]||STRIPE_LINKS.starter,'_blank');
@@ -3723,7 +3723,7 @@ document.addEventListener('DOMContentLoaded', function() {
       <!-- Starter -->
       <div style="background:#0F2035;border:1px solid rgba(0,200,255,.15);border-radius:12px;padding:22px;text-align:center;transition:border-color .15s;cursor:pointer" onmouseover="this.style.borderColor='rgba(0,200,255,.4)'" onmouseout="this.style.borderColor='rgba(0,200,255,.15)'">
         <div style="font-family:var(--mono);font-size:9px;color:var(--muted);letter-spacing:2px;text-transform:uppercase;margin-bottom:8px">Starter</div>
-        <div style="font-size:28px;font-weight:800;color:var(--accent);letter-spacing:-1px;margin-bottom:4px">$99</div>
+        <div style="font-size:28px;font-weight:800;color:var(--accent);letter-spacing:-1px;margin-bottom:4px">$299</div>
         <div style="font-family:var(--mono);font-size:9px;color:var(--muted);margin-bottom:16px">/month</div>
         <div style="font-size:12px;color:var(--dim);margin-bottom:16px;line-height:1.6">3 programmes · 10 docs/mo · All 8 modules</div>
         <button onclick="paywallCheckout('starter')" style="width:100%;padding:10px;background:var(--accent);color:#04080E;border:none;border-radius:7px;font-family:var(--mono);font-size:9.5px;font-weight:700;cursor:pointer;letter-spacing:.5px">Get Started →</button>
