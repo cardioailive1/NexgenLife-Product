@@ -605,6 +605,16 @@ html,body{overflow-x:hidden}
 @media(max-width:860px){.auth-wall,.auth-wall[style]{flex-direction:column}.nx-auth{width:100%;flex:none;height:auto;padding:16px}}
 #ghLinked .nx-field,#ghConnect .nx-field{margin-bottom:8px}
 .nx-note{font-size:12px;line-height:1.55;color:var(--muted);margin:0 0 8px}.nx-note a{color:var(--accent);text-decoration:underline}.nx-note:empty{display:none}
+/* landing page first, with sign-in in the hero */
+.hero-grid{display:flex;align-items:center;justify-content:center;gap:48px;width:100%;max-width:1240px;margin:0 auto;position:relative;z-index:2}
+.hero-copy{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center}
+.hero-auth{flex:0 0 420px;display:flex;flex-direction:column;scroll-margin-top:84px;text-align:left}
+.hero-auth{--bg:#021830;--surface:#06264A;--panel:#0A2F57;--field:#042040;--b:rgba(2,211,252,.16);--b2:rgba(2,211,252,.28);--text:#fff;--dim:#B8D4EA;--muted:#85ABCB;--accent:#02D3FC;--link:#4FE0FF;color:var(--text)}
+[data-theme="light"] .hero-auth{--bg:#F4FAFE;--surface:#fff;--panel:#F0F8FD;--field:#fff;--b:#D8EAF5;--b2:#BCDCEF;--text:#021830;--dim:#2F5474;--muted:#5A7A96;--accent:#0089B8;--link:#00769F}
+.hero-auth .auth-box{margin:0}
+body.signed-in #navSignIn{display:none!important}
+body:not(.signed-in) #navLaunch,body:not(.signed-in) #navUpgradeBtn{display:none!important}
+@media(max-width:1040px){.hero-grid{flex-direction:column;gap:32px}.hero-copy{flex:none;width:100%}.hero-auth{flex:none;width:100%;max-width:440px}}
 @media (prefers-reduced-motion:reduce){*{transition-duration:.01ms!important;animation-duration:.01ms!important}}
 </style>
 
@@ -626,7 +636,8 @@ html,body{overflow-x:hidden}
     <button type="button" class="theme-btn" onclick="toggleTheme()"></button>
     <a class="nav-cta outline" href="nexgen-console.html">← Console</a>
     <button class="nav-cta outline" onclick="showNglUpgradeWall()" id="navUpgradeBtn" style="border-color:rgba(255,209,102,.4);color:var(--gold);display:none">⚡ Upgrade</button>
-    <button class="nav-cta solid" onclick="openLiveDemo()">🚀 Launch App</button>
+    <button class="nav-cta solid" id="navSignIn" onclick="showAuth('signin')">Sign in</button>
+    <button class="nav-cta solid" id="navLaunch" onclick="openLiveDemo()">🚀 Launch App</button>
     <button class="nav-cta outline" onclick="openModal('demoModal')">Request Demo</button>
   </div>
 </nav>
@@ -638,6 +649,8 @@ html,body{overflow-x:hidden}
     <div class="hero-orb hero-orb-2"></div>
     <div class="hero-orb hero-orb-3"></div>
   </div>
+  <div class="hero-grid">
+  <div class="hero-copy">
   <a class="corv-logo corv-logo-hero" href="https://corverxis.com" target="_blank" rel="noopener"><img src="assets/corverxis-logo-wide.png" alt="Corverxis Technologies — AI Engineering &amp; Consulting" width="220" height="110" loading="eager"></a>
   <div class="hero-badge"><div class="hero-badge-dot"></div>Corverxis Technologies · Life Sciences AI</div>
   <h1>Accelerate Life Sciences<br>with <em>Intelligent AI</em></h1>
@@ -652,6 +665,39 @@ html,body{overflow-x:hidden}
     <div class="hstat"><div class="hstat-v">ISO 13485</div><div class="hstat-l">QMS Ready</div></div>
     <div class="hstat"><div class="hstat-v">21 CFR</div><div class="hstat-l">FDA Compliant</div></div>
     <div class="hstat"><div class="hstat-v">ICH E6</div><div class="hstat-l">GCP Aligned</div></div>
+  </div>
+  </div>
+  <div class="hero-auth" id="authWall">
+    <div class="auth-box">
+      <h2 class="auth-title">Welcome to NexGen<span>Life</span></h2>
+      <p class="auth-sub">Sign in or create your account to continue.</p>
+      <div id="authError" class="nx-msg err" role="alert" style="display:none"></div>
+      <div id="authSuccess" class="nx-msg ok" role="status" style="display:none"></div>
+      <div class="nx-seg"><button type="button" id="tabSignIn" class="on" onclick="authTab('signin')">Sign in</button><button type="button" id="tabSignUp" onclick="authTab('signup')">Create account</button></div>
+      <form id="formSignIn" style="display:block" onsubmit="authSignIn();return false" novalidate>
+        <label class="nx-field"><span>Email</span><div class="nx-input"><svg class="nx-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3z M3 7l9 7 9-7"/></svg><input id="siEmail" type="email" placeholder="you@company.com" autocomplete="username"></div></label>
+        <label class="nx-field"><span>Password</span><div class="nx-input"><svg class="nx-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11h12v9H6z M9 11V8a3 3 0 0 1 6 0v3"/></svg><input id="siPass" type="password" placeholder="Your password" autocomplete="current-password"></div></label>
+        <div class="nx-right"><button type="button" class="nx-link" onclick="showResetForm()">Forgot password?</button></div>
+        <button type="submit" class="nx-btn">Sign in</button>
+      </form>
+      <form id="formReset" style="display:none" onsubmit="doResetPassword();return false" novalidate>
+        <p class="nx-hint">Enter your account email and we will send you a reset link.</p>
+        <label class="nx-field"><span>Email</span><div class="nx-input"><svg class="nx-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3z M3 7l9 7 9-7"/></svg><input id="resetEmail" type="email" placeholder="you@company.com" ></div></label>
+        <button type="submit" class="nx-btn">Send reset link</button>
+        <div class="nx-center"><button type="button" class="nx-link" onclick="showResetForm(false)">← Back to sign in</button></div>
+      </form>
+      <form id="formSignUp" style="display:none" onsubmit="authSignUp();return false" novalidate>
+        <label class="nx-field"><span>Full name</span><div class="nx-input"><svg class="nx-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M4 20c1-4 4-6 8-6s7 2 8 6"/></svg><input id="suName" type="text" placeholder="Ada Mensah" autocomplete="name"></div></label>
+        <label class="nx-field"><span>Work email</span><div class="nx-input"><svg class="nx-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3z M3 7l9 7 9-7"/></svg><input id="suEmail" type="email" placeholder="you@company.com" autocomplete="email"></div></label>
+        <label class="nx-field"><span>Organisation</span><div class="nx-input"><svg class="nx-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V5l8-2v18 M12 8l8 3v10 M2 21h20 M7 8h2 M7 12h2 M7 16h2"/></svg><input id="suOrg" type="text" placeholder="Company or institution" autocomplete="organization"></div></label>
+        <label class="nx-field"><span>Password</span><div class="nx-input"><svg class="nx-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11h12v9H6z M9 11V8a3 3 0 0 1 6 0v3"/></svg><input id="suPass" type="password" placeholder="Create a password" autocomplete="new-password"></div></label>
+        <p class="nx-hint">At least 8 characters, with one capital letter and one number.</p>
+        <label class="nx-check"><input id="suPrivacyAgree" type="checkbox"><span>I have read and agree to the <a href="#" onclick="openPrivacyModal('privacy');return false;">Privacy Policy</a> and <a href="#" onclick="openPrivacyModal('terms');return false;">Terms of Service</a>.</span></label>
+        <button type="submit" class="nx-btn">Create account</button>
+      </form>
+      <p class="nx-secure"><svg class="nx-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11h12v9H6z M9 11V8a3 3 0 0 1 6 0v3"/></svg> Secured by Corverxis Technologies</p>
+    </div>
+  </div>
   </div>
 </div>
 
@@ -2784,6 +2830,7 @@ ldpGenerate = async function() {
 // Init: load saved docs on demo open
 var _origOpenLiveDemo = openLiveDemo;
 openLiveDemo = function() {
+  if (!window._nglCurrentUser) { showAuth('signup'); return; }
   _origOpenLiveDemo();
   ldpRenderSavedDocs();
 };
@@ -2792,51 +2839,6 @@ openLiveDemo = function() {
 
 </script>
 <!-- AUTH WALL -->
-<div class="auth-wall" id="authWall" style="display:flex">
-  <aside class="nx-brand" id="authHighlights">
-    <img class="nx-logo" src="assets/corverxis-logo-wide.png" alt="Corverxis Technologies, AI Engineering and Consulting" width="1320" height="380">
-    <div class="nx-brand-body">
-      <p class="nx-kicker">NexGenLife · AI Document Studio</p>
-      <h1>Regulatory documents,<br><em>ready in seconds.</em></h1>
-      <p class="nx-lead">One workspace for life-science teams filing with FDA, EMA, MHRA, NAFDAC and more.</p>
-      <ul class="nx-feats"><li><i><svg class="nx-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg></i><div><b>Device &amp; drug submissions</b><span>510(k), NDA, BLA and IND, eCTD-structured</span></div></li><li><i><svg class="nx-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg></i><div><b>Clinical documentation</b><span>Protocols, ICF, SAP, CSR and DSMB charters</span></div></li><li><i><svg class="nx-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg></i><div><b>Quality management</b><span>ISO 13485 SOPs, CAPAs and audit responses</span></div></li><li><i><svg class="nx-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg></i><div><b>Patents and grants</b><span>US, PCT, EPO, ARIPO, NIH and EU Horizon</span></div></li></ul>
-    </div>
-    <div class="nx-trust"><span>21 CFR Part 11</span><span>ICH E6 GCP</span><span>ISO 13485</span><span>eCTD</span></div>
-  </aside>
-  <main class="nx-auth">
-    <div class="nx-auth-top"><button type="button" class="theme-btn" onclick="toggleTheme()"></button></div>
-    <div class="auth-box">
-      <img class="nx-logo-m" src="assets/corverxis-logo-wide.png" alt="Corverxis Technologies">
-      <h2 class="auth-title">Welcome to NexGen<span>Life</span></h2>
-      <p class="auth-sub">Sign in or create your account to continue.</p>
-      <div id="authError" class="nx-msg err" role="alert" style="display:none"></div>
-      <div id="authSuccess" class="nx-msg ok" role="status" style="display:none"></div>
-      <div class="nx-seg"><button type="button" id="tabSignIn" class="on" onclick="authTab('signin')">Sign in</button><button type="button" id="tabSignUp" onclick="authTab('signup')">Create account</button></div>
-      <form id="formSignIn" style="display:block" onsubmit="authSignIn();return false" novalidate>
-        <label class="nx-field"><span>Email</span><div class="nx-input"><svg class="nx-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3z M3 7l9 7 9-7"/></svg><input id="siEmail" type="email" placeholder="you@company.com" autocomplete="username"></div></label>
-        <label class="nx-field"><span>Password</span><div class="nx-input"><svg class="nx-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11h12v9H6z M9 11V8a3 3 0 0 1 6 0v3"/></svg><input id="siPass" type="password" placeholder="Your password" autocomplete="current-password"></div></label>
-        <div class="nx-right"><button type="button" class="nx-link" onclick="showResetForm()">Forgot password?</button></div>
-        <button type="submit" class="nx-btn">Sign in</button>
-      </form>
-      <form id="formReset" style="display:none" onsubmit="doResetPassword();return false" novalidate>
-        <p class="nx-hint">Enter your account email and we will send you a reset link.</p>
-        <label class="nx-field"><span>Email</span><div class="nx-input"><svg class="nx-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3z M3 7l9 7 9-7"/></svg><input id="resetEmail" type="email" placeholder="you@company.com" ></div></label>
-        <button type="submit" class="nx-btn">Send reset link</button>
-        <div class="nx-center"><button type="button" class="nx-link" onclick="showResetForm(false)">← Back to sign in</button></div>
-      </form>
-      <form id="formSignUp" style="display:none" onsubmit="authSignUp();return false" novalidate>
-        <label class="nx-field"><span>Full name</span><div class="nx-input"><svg class="nx-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M4 20c1-4 4-6 8-6s7 2 8 6"/></svg><input id="suName" type="text" placeholder="Ada Mensah" autocomplete="name"></div></label>
-        <label class="nx-field"><span>Work email</span><div class="nx-input"><svg class="nx-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3z M3 7l9 7 9-7"/></svg><input id="suEmail" type="email" placeholder="you@company.com" autocomplete="email"></div></label>
-        <label class="nx-field"><span>Organisation</span><div class="nx-input"><svg class="nx-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V5l8-2v18 M12 8l8 3v10 M2 21h20 M7 8h2 M7 12h2 M7 16h2"/></svg><input id="suOrg" type="text" placeholder="Company or institution" autocomplete="organization"></div></label>
-        <label class="nx-field"><span>Password</span><div class="nx-input"><svg class="nx-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11h12v9H6z M9 11V8a3 3 0 0 1 6 0v3"/></svg><input id="suPass" type="password" placeholder="Create a password" autocomplete="new-password"></div></label>
-        <p class="nx-hint">At least 8 characters, with one capital letter and one number.</p>
-        <label class="nx-check"><input id="suPrivacyAgree" type="checkbox"><span>I have read and agree to the <a href="#" onclick="openPrivacyModal('privacy');return false;">Privacy Policy</a> and <a href="#" onclick="openPrivacyModal('terms');return false;">Terms of Service</a>.</span></label>
-        <button type="submit" class="nx-btn">Create account</button>
-      </form>
-      <p class="nx-secure"><svg class="nx-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11h12v9H6z M9 11V8a3 3 0 0 1 6 0v3"/></svg> Secured by Corverxis Technologies</p>
-    </div>
-  </main>
-</div>
 <!-- ── MFA VERIFY SCREEN (shown after password sign-in if MFA enrolled) ── -->
 <div id="mfaVerifyScreen" style="display:none;position:fixed;inset:0;background:rgba(11,23,37,.98);z-index:9999;align-items:center;justify-content:center;backdrop-filter:blur(16px)">
   <div style="background:#0D1B2E;border:1px solid rgba(0,200,255,.25);border-radius:16px;padding:36px 32px;max-width:360px;width:90%;text-align:center;box-shadow:0 0 60px rgba(0,200,255,.1)">
@@ -3287,6 +3289,21 @@ function checkSubscription(user) {
 
 // ── NEXGENLIFE AUTH FUNCTIONS (Supabase) ─────────────────────────
 
+// Show the sign-in card on the landing page
+function showAuth(tab){
+  var live=document.getElementById('liveDemoModal'); if(live) live.classList.remove('open');
+  var card=document.getElementById('authWall'); if(!card) return;
+  card.style.display='flex';
+  if(tab) authTab(tab);
+  card.scrollIntoView({behavior:'smooth',block:'start'});
+}
+// The card is hidden once signed in; keep the top navigation in step
+(function(){
+  var card=document.getElementById('authWall');
+  function sync(){ document.body.classList.toggle('signed-in', card.style.display==='none'); }
+  new MutationObserver(sync).observe(card,{attributes:true,attributeFilter:['style']}); sync();
+})();
+
 function authTab(tab){
   var si=document.getElementById('formSignIn'),su=document.getElementById('formSignUp');
   var fr=document.getElementById('formReset'),ti=document.getElementById('tabSignIn'),tu=document.getElementById('tabSignUp');
@@ -3471,6 +3488,7 @@ async function paywallCheckout(tier) {
     openEnterpriseForm();
     return;
   }
+  if (!window._nglCurrentUser) { showAuth('signup'); authMsg('Create your account or sign in, then choose your plan.', 'ok'); return; }
   toast('Opening checkout…', 'ok');
   try {
     var resp = await _nglApiFetch('/api/subscriptions/checkout', 'POST', { plan: tier });
@@ -3547,7 +3565,9 @@ async function _nglApiFetch(path, method, body) {
     }
     // Refresh failed — sign out
     _nglClearTokens();
+    window._nglCurrentUser = null;
     var w = document.getElementById('authWall'); if (w) w.style.display = 'flex';
+    if (path !== '/auth/login') showAuth();
   }
   return resp;
 }
