@@ -109,6 +109,9 @@ app.use('/api/subscriptions', subscriptionRoutes);
 app.use('/api/enterprise',  enterpriseRoutes);
 app.use('/api/compliance',  complianceRoutes);
 
+// ── Marketing page with sign-up ──────────────────────────────────────────────
+app.get('/marketing', (req, res) => res.sendFile(path.join(__dirname, '../public/marketing.html')));
+
 // ── SPA fallback ─────────────────────────────────────────────────────────────
 app.get('*', (req, res) => {
   res.sendFile(path.join(__dirname, '../public/index.html'));

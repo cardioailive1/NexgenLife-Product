@@ -3863,5 +3863,9 @@ function toggleTheme(){setTheme(nglTheme()==='light'?'dark':'light');}
 setTheme(nglTheme(),false);
 window.addEventListener('storage',function(e){if(e.key==='ngl_theme'&&e.newValue)setTheme(e.newValue,false);});
 </script>
+<script>
+// Direct links to the legal text, e.g. /#privacy and /#terms
+(function(){ var h = location.hash.slice(1); if (h === 'privacy' || h === 'terms') openPrivacyModal(h); })();
+</script>
 </body>
 </html>
