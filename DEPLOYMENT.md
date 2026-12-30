@@ -132,7 +132,7 @@ SMTP_PASS=re_...  (Resend API key)
 ## Step 5 — Create Stripe Price IDs
 
 In Stripe dashboard → Product catalog:
-- **NexGenLife Starter** → $99.00/month recurring → copy Price ID → `STRIPE_STARTER_PRICE_ID`
+- **NexGenLife Starter** → $299.00/month recurring → copy Price ID → `STRIPE_STARTER_PRICE_ID`
 - **NexGenLife Professional** → $499.00/month recurring → copy Price ID → `STRIPE_PROFESSIONAL_PRICE_ID`
 
 ---
