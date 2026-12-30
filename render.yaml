@@ -58,11 +58,11 @@ services:
       - key: SMTP_PASS
         sync: false
       - key: FRONTEND_URL
-        value: https://nesgenlife.studio
+        value: https://nexgenailife.com
       - key: APP_URL
         value: https://nexgenlife.onrender.com
       - key: ALLOWED_ORIGINS
-        value: https://nesgenlife.studio,https://nexgenlife.onrender.com
+        value: https://nexgenailife.com,https://www.nexgenailife.com,https://nexgenlife.onrender.com,https://nesgenlife.studio
       - key: SUPPORT_EMAIL
         value: support@corverxis.com
       - key: BCRYPT_ROUNDS

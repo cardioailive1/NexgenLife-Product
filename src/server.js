@@ -44,7 +44,7 @@ app.use(helmet({
       scriptSrcAttr: ["'unsafe-inline'"],
       styleSrc: ["'self'", "'unsafe-inline'", "https://fonts.googleapis.com"],
       imgSrc: ["'self'", "data:", "https:"],
-      connectSrc: ["'self'", "https://nexgenlife.onrender.com", "https://nesgenlife.studio", "https://api.stripe.com"],
+      connectSrc: ["'self'", "https://nexgenlife.onrender.com", "https://nesgenlife.studio", "https://nexgenailife.com", "https://api.stripe.com"],
       frameSrc: ["'self'", "https://js.stripe.com", "https://hooks.stripe.com"],
       fontSrc: ["'self'", "https://fonts.gstatic.com", "https:", "data:"],
     },
@@ -55,7 +55,7 @@ app.use(helmet({
 }));
 
 // ── CORS ─────────────────────────────────────────────────────────────────────
-const allowedOrigins = (process.env.ALLOWED_ORIGINS || '').split(',').filter(Boolean);
+const allowedOrigins = require('./config/allowedOrigins');
 app.use(cors({
   origin: (origin, cb) => {
     if (!origin || allowedOrigins.includes(origin)) return cb(null, true);
